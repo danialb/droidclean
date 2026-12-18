@@ -27,7 +27,7 @@ from .journal import Journal
 SETTLE_S = 15.0
 OUTCOMES = {
     "ok": "Reiniciado y todo en su sitio.",
-    "problems": "Reiniciado, pero algo no va bien: mira «problems» y ofrece deshacer (restore).",
+    "problems": "Reiniciado, pero algo no va bien: mira «verify» (problems o changes_not_in_place: cambios nuestros que ya no están puestos).",
     "waiting_unlock": "Reiniciado; falta el primer desbloqueo. Pide a la persona que desbloquee y llama a device_verify.",
     "not_down": "El móvil no llegó a apagarse: puede que el fabricante bloquee el reinicio por adb. Reinícialo a mano.",
     "no_boot": "No terminó de arrancar en el tiempo previsto. Mira la pantalla del móvil; no desenchufes.",

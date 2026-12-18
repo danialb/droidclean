@@ -33,7 +33,8 @@ from .scan.permissions import parse_dump
 from .state import device_dir, write_json
 
 NOTIF = "android.permission.POST_NOTIFICATIONS"
-BUCKET_NAMES = {10: "active", 20: "working_set", 30: "frequent", 40: "rare", 45: "restricted"}
+BG_LOCATION = "android.permission.ACCESS_BACKGROUND_LOCATION"
+BUCKET_NAMES = {5: "exempted", 10: "active", 20: "working_set", 30: "frequent", 40: "rare", 45: "restricted"}
 ALARM_LIKE = re.compile(r"clock|alarm|deskclock|reloj|droom|sleep\.|medisafe|mytherapy|pill|medica|insulin|gluco|dexcom|freestylelibre", re.I)
 ALARM_SAFE = {"silence", "no_wake", "hide_distractions", "hibernate", "no_background", "standby_restricted", "quarantine_system"}
 
@@ -119,8 +120,7 @@ PACKAGE_TWEAKS = {
                   "risk": "bajo: vuelve a funcionar en cuanto la persona la abre"},
     "location_foreground": {"title": "Ubicación solo mientras se usa la app (O-20)",
                             "risk": "medio: mapas, transporte o seguimiento que la persona quiere dejan de funcionar en "
-                                    "segundo plano; siempre preguntar",
-                            "ops": [("FINE_LOCATION", "foreground"), ("COARSE_LOCATION", "foreground")]},
+                                    "segundo plano; siempre preguntar"},
     "art_profile": {"title": "Recompilar la app con su perfil de uso (ART, O-06)",
                     "risk": "bajo; solo ayuda si estaba sin compilar; unos minutos de CPU (mejor cargando); deshacer "
                             "= `compile --reset` (vuelve al estado de instalación, no exactamente al anterior)"},
@@ -166,10 +166,54 @@ def harmful_warning(adb: Adb, pkg: str, user: int) -> str | None:
     return out or None
 
 
-def read_appop(adb: Adb, pkg: str, op: str, user: int) -> str:
-    out = adb.shell(f"cmd appops get --user {int(user)} {check_package(pkg)} {op}")
+def read_appop(adb: Adb, pkg: str, op: str, user: int) -> str | None:
+    out = adb.shell(f"cmd appops get --user {int(user)} {check_package(pkg)} {op} 2>&1")
+    if "Unknown operation" in out:                      # e.g. TURN_SCREEN_ON before Android 14 (I-30)
+        return None
     m = re.search(rf"\b{op}: (\w+)", out)
     return m.group(1) if m else "default"
+
+
+def appop_by_uid(adb: Adb, pkg: str, op: str, user: int) -> bool:
+    """Android keeps this op for the whole uid («Uid mode: USE_FULL_SCREEN_INTENT: allow», 14+): that one wins, so a change of the
+    package's own mode would do nothing (seen on 16, I-30)."""
+    return f"Uid mode: {op}:" in adb.shell(f"cmd appops get --user {int(user)} {check_package(pkg)} {op} 2>&1")
+
+
+SENSOR_IDS = {"microphone": "1", "camera": "2"}
+
+
+def sensor_blocked(dump: str, sensor: str, user: int = 0) -> bool | None:
+    """Privacy switch of one sensor in `dumpsys sensor_privacy`. Real Android 13-16 (I-30) lists only the sensors ever
+    switched: `user_id=0 … sensor=1 … toggle_type=1 state_type=1` (1 = blocked, 2 = free); 12 has `is_enabled=`.
+    None = not understood: never take that as «free» (the microphone would stay muted)."""
+    if "users=" in dump or "SENSOR PRIVACY MANAGER STATE" in dump:      # without users= nobody ever switched one (16)
+        mine = next((part for part in re.split(r"(?=user_id=)", dump) if part.startswith(f"user_id={int(user)}\n")), "")
+        for block in re.split(r"(?=\bsensor=)", mine)[1:]:
+            if re.match(rf"sensor={SENSOR_IDS[sensor]}\b", block):
+                return bool(re.search(r"\bstate_type=1\b|\b(?:is_)?enabled=true\b", block))
+        return False
+    m = re.search(rf"{sensor}[^\n]*?(?:enabled|state)\s*[=:]\s*(true|false|enabled|disabled|1|2|0)\b", dump, re.I)
+    return m.group(1).lower() in ("true", "enabled", "1") if m else None
+
+
+def keeps_awake(adb: Adb, pkg: str, user: int) -> list[str]:
+    """Accesses that make Android start the app again at once, so hibernating it lasts a blink; and stopping an app takes its
+    accessibility service away for good (both seen on real Android 13, I-30)."""
+    held = {"lee las notificaciones": "enabled_notification_listeners", "tiene un servicio de accesibilidad": "enabled_accessibility_services"}
+    return [what for what, key in held.items()
+            if any(c.split("/")[0] == pkg for c in (read_setting(adb, "secure", key, user) or "").split(":"))]
+
+
+def settle(read, want, waits=(0, 0.3, 0.5, 1, 1.5)):
+    """Re-read until `want(value)`: some changes land half a second after the command returns (notification access, I-30)."""
+    now = None
+    for w in waits:
+        time.sleep(w)
+        now = read()
+        if want(now):
+            break
+    return now
 
 
 def perm_granted(adb: Adb, pkg: str, user: int, perm: str = NOTIF) -> bool | None:
@@ -282,9 +326,8 @@ def current(adb: Adb, ch: dict):
         out = adb.shell("cmd netpolicy list restrict-background-blacklist")
         return "blocked" if str(ch["target"]) in re.findall(r"\d+", out) else "allowed"
     if a == "sensor_privacy":
-        out = adb.shell("dumpsys sensor_privacy")
-        on = re.search(rf"{ch['target']}[^\n]*?(?:enabled|state)\s*[=:]\s*(?:true|enabled|1)\b", out, re.I)
-        return "on" if on else "off"
+        on = sensor_blocked(adb.shell("dumpsys sensor_privacy"), ch["target"])
+        return None if on is None else "on" if on else "off"
     if a == "airplane":
         out = adb.shell("cmd connectivity airplane-mode").strip().lower()
         return "on" if out == "enabled" else "off" if out == "disabled" else None
@@ -365,7 +408,7 @@ def _write(adb: Adb, ch: dict) -> None:
     elif a == "battery_exempt":
         adb.run("shell", "cmd", "deviceidle", "whitelist", f"-{check_package(pkg)}")
     elif a == "appop":
-        adb.run("shell", "cmd", "appops", "set", "--user", u, check_package(pkg), ch["target"], ch["new"])
+        adb.run("shell", "cmd", "appops", "set", "--user", u, *(["--uid"] if ch.get("uid") else []), check_package(pkg), ch["target"], ch["new"])
     elif a == "revoke":
         if not PERM_RE.match(ch["target"]):
             raise ValueError("bad permission")
@@ -493,7 +536,7 @@ def undo_entry(adb: Adb, journal: Journal, entry: dict) -> bool:
         raise ValueError("not a phone-side undo")
     adb.run("shell", *args)
     ch = {"action": entry["action"], "package": entry.get("package"), "target": entry.get("target"), "user": entry["user"]}
-    ok = _prior_matches(ch, entry["prior"], current(adb, ch))
+    ok = _prior_matches(ch, entry["prior"], settle(lambda: current(adb, ch), lambda v: _prior_matches(ch, entry["prior"], v)))
     journal.set(entry, "reverted" if ok else "revert_failed", "verificado" if ok else "no volvió al valor anterior")
     if ok and entry["action"] == "netblock" and not blocked:
         for e in journal.entries(states={"applied"}):
@@ -547,6 +590,9 @@ def _changes_for(adb: Adb, p, tid: str, pkg: str | None, user: int, host: str | 
             out.append({"action": "permflags", "package": pkg, "target": NOTIF, "new": "fixed", "user": user})
         return out, None
     if tid == "hibernate":
+        held = keeps_awake(adb, pkg, user)
+        if held:
+            return [], f"{' y '.join(held)}: Android la despertaría al momento. Antes, quitarle esos accesos (disarm_plan)"
         return [{"action": "hibernate", "package": pkg, "new": "hibernating", "user": user}], None
     if tid == "quarantine_system":
         if "suspend-quarantine" not in adb.shell("pm help 2>&1"):
@@ -572,6 +618,8 @@ def _changes_for(adb: Adb, p, tid: str, pkg: str | None, user: int, host: str | 
             return [], "la exención la puso el propio sistema: no se toca"
         return [{"action": "battery_exempt", "package": pkg, "new": "normal", "user": user}], None
     if tid == "standby_restricted":
+        if read_bucket(adb, pkg, user) == "exempted":
+            return [], "está exenta del ahorro de batería: antes, no_battery_exemption"
         return [{"action": "standby", "package": pkg, "new": "restricted", "user": user}], None
     if tid == "no_network":
         if t["probe"] not in adb.shell("cmd connectivity help"):
@@ -584,8 +632,22 @@ def _changes_for(adb: Adb, p, tid: str, pkg: str | None, user: int, host: str | 
         if len(role_holders(adb, "HOME", user)) != 1:
             return [], "no se puede leer cuál es la pantalla de inicio actual: se cambia a mano en Ajustes › Aplicaciones predeterminadas"
         return [{"action": "role", "package": role_holders(adb, "HOME", user)[0], "target": "HOME", "new": pkg, "user": user}], None
-    return [{"action": "appop", "package": pkg, "target": op[0], "new": op[1], "user": user}
-            for op in t["ops"] if len(op) < 3 or p.sdk >= op[2]], None
+    if tid == "location_foreground":                     # the op alone does nothing since Android 10: it is a permission (I-30)
+        if perm_granted(adb, pkg, user, BG_LOCATION) is None:
+            return [], "no se puede leer el permiso de ubicación"
+        if not perm_granted(adb, pkg, user, BG_LOCATION):
+            return [], "no tiene la ubicación «siempre»: ya solo puede usarla abierta (o no la usa)"
+        return [{"action": "revoke", "package": pkg, "target": BG_LOCATION, "new": "revoked", "user": user}], None
+    if tid == "no_wake" and p.sdk >= 34:                  # there these two are permissions the app must have asked for
+        asked = adb.shell(f"dumpsys package {check_package(pkg)}")
+        t = {**t, "ops": [op for op in t["ops"] if f"android.permission.{op[0]}" in asked]}
+        if not t["ops"]:
+            return [], "no tiene permiso para encender la pantalla: no hace falta"
+    ops = [op for op in t["ops"] if (len(op) < 3 or p.sdk >= op[2]) and read_appop(adb, pkg, op[0], user) is not None]
+    if not ops:
+        return [], "este Android no deja cambiarlo por ADB"
+    return [{"action": "appop", "package": pkg, "target": op[0], "new": op[1], "user": user,
+             **({"uid": True} if tid == "no_wake" and appop_by_uid(adb, pkg, op[0], user) else {})} for op in ops], None
 
 
 def fill_changes(adb: Adb, journal: Journal, row: dict, changes: list[dict], user: int, why: str | None = None) -> None:
@@ -598,12 +660,12 @@ def fill_changes(adb: Adb, journal: Journal, row: dict, changes: list[dict], use
             why = f"no se puede leer el valor actual ({exc})"
             break
         if now is None and ch["action"] in ("revoke", "netblock", "standby", "hibernate", "permflags", "distracting",
-                                            "data_saver", "chain3"):
+                                            "data_saver", "chain3", "sensor_privacy", "appop"):
             why = "no se puede leer el estado actual: no se cambia a ciegas"
             break
         orig = journal.original(ch["action"], ch.get("target"), ch.get("package"), user)
         ch["current"] = now
-        ch["prior"] = orig if orig is not None else _prior(ch, now)
+        ch["prior"] = orig if orig is not None else {**_prior(ch, now), **({"uid": True} if ch.get("uid") else {})}
         ch["already"] = now == _expected(ch)
     row["changes"] = changes
     if why:
@@ -719,17 +781,17 @@ def change_rows_plan(adb: Adb, changes: list[dict], tweak: str, reason: str, pri
 
 
 def _give_back(adb: Adb, journal: Journal, e: dict, why: str, untouched: bool) -> None:
-    """A write that did not read back as expected may still have changed something (or only the READ failed): put the old
-    value back before calling it «failed»; if that fails too it stays open, so `restore` tries again (N-ADC-30, lote 10)."""
-    if not untouched:
-        try:
-            back = undo_entry(adb, journal, e)
-        except (AdbError, ValueError):
-            back = False
-        if not back:
-            journal.set(e, "revert_failed", f"{why}; no se pudo devolver: repetir restore")
-            return
-        why += "; devuelto a como estaba"
+    """A write that did not read back as expected may still have changed something (the READ failed, or it lands later): ALWAYS
+    put the old value back before calling it «failed»; if that fails too it stays open, so `restore` tries again (N-ADC-30,
+    lote 10). `untouched` (it read the same as before) only softens a failed undo: there was nothing to give back."""
+    try:
+        back = undo_entry(adb, journal, e)
+    except (AdbError, ValueError):
+        back = False
+    if not back and not untouched:
+        journal.set(e, "revert_failed", f"{why}; no se pudo devolver: repetir restore")
+        return
+    why += "; devuelto a como estaba" if back else ""
     journal.set(e, "failed", why)
 
 
@@ -768,7 +830,10 @@ def apply_tweak_plan(adb: Adb, p, plan: dict, approved: list[str], protocol_ok: 
                             target=ch.get("target"), new=ch["new"])
             try:
                 _write(adb, ch)
-                now = current(adb, ch)
+                now = settle(lambda: current(adb, ch), lambda v: v == _expected(ch))
+                if ch["action"] == "hibernate" and now == "hibernating":       # is it still asleep a moment later? (I-30)
+                    time.sleep(1.5)
+                    now = current(adb, ch)
             except AdbError as exc:
                 now, detail = None, str(exc)[:200]
             if now == _expected(ch):
@@ -777,6 +842,8 @@ def apply_tweak_plan(adb: Adb, p, plan: dict, approved: list[str], protocol_ok: 
             else:
                 why = detail or f"el móvil no cambió (sigue en {now!r}): lo ignora"
                 _give_back(adb, journal, e, why, untouched=now is not None and now == ch["current"])
+                detail = ("la app aún no tiene perfil de uso (recién instalada o casi sin usar): Android la compilará solo"
+                          if ch["action"] == "art_profile" and now == "verify" else f"{ch['action']} {ch.get('target') or ''}: {why}")
                 ok = False
                 break
         if ok and r["tweak"] == "private_dns" and row_entries:

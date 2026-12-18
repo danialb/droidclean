@@ -292,7 +292,8 @@ def handle(cmd, load_state, save_state):
             for cid, ch in app["channels"].items():
                 fg = len(ch) > 2 and ch[2] == "fg"
                 locked = len(ch) > 2 and ch[2] == "locked"
-                out.append(f"      NotificationChannel{{mId='{cid}', mName={ch[0]}, mDescription=, mImportance={ch[1]}, "
+                shown = ch[0][:3] + "..." if os.environ.get("FAKE_UI_CUT_NAMES") == "1" and len(ch[0]) > 3 else ch[0]      # real Android (I-30)
+                out.append(f"      NotificationChannel{{mId='{cid}', mName={shown}, mDescription=, mImportance={ch[1]}, "
                            f"mBypassDnd=false, mFgServiceShown={str(fg).lower()}, mDeleted=false, "
                            f"mBlockableSystem=false, mImportanceLockedByOEM={str(locked).lower()}}}")
         return "\n".join(out) + "\n"

@@ -1281,11 +1281,12 @@ class TestSixPieces(Lote2Env):
         plan = create_tweak_plan(dev, ["hibernate", "no_battery_exemption"], ["com.systemservice", "com.whatsapp"])
         st = {r["row"]: r["status"] for r in plan["rows"]}
         self.assertEqual(st["no_battery_exemption:com.whatsapp"], "SKIP")                  # not exempt
-        rows = ["hibernate:com.systemservice", "no_battery_exemption:com.systemservice"]
+        self.assertEqual(st["hibernate:com.systemservice"], "UNSUPPORTED")                 # reads notifications: it would wake up (I-30)
+        rows = ["hibernate:com.whatsapp", "no_battery_exemption:com.systemservice"]
         r = apply_plan(dev, plan["plan_id"], rows, True)
         self.assertEqual(r["done"], 2, r)
         ph = self.phone()
-        self.assertIn("com.systemservice", ph["hibernating"])
+        self.assertIn("com.whatsapp", ph["hibernating"])
         self.assertNotIn("com.systemservice", ph["idle_user"])
         restore(dev, dry_run=False, confirm=True)
         ph = self.phone()
@@ -1339,6 +1340,8 @@ class TestMorePieces(Lote2Env):
         self.assertEqual(acts, ["revoke", "permflags"])                                    # H-32 (SDK 34)
         self.assertEqual([c["target"] for c in rows["no_wake:com.free.cleaner.boost"]["changes"]],
                          ["TURN_SCREEN_ON", "USE_FULL_SCREEN_INTENT"])
+        never = create_tweak_plan(dev, ["no_wake"], ["com.whatsapp"])["rows"][0]            # it never asked for them (I-30)
+        self.assertEqual(never["status"], "UNSUPPORTED")
         r = apply_plan(dev, plan["plan_id"], list(rows), True)
         self.assertEqual(r["done"], 2, r)
         self.assertIn("0/com.free.cleaner.boost", self.phone()["permfixed"])
@@ -2379,21 +2382,27 @@ class TestLote8Rest(Lote2Env):
         from droidclean.guards import Refused
         from droidclean.scan.insights import thermal_test
         from droidclean.tweaks import create_tweak_plan, flash_maintenance
+        os.environ["FAKE_ADB_PERMS"] = "1"                           # a torch with location «always»
+        self.addCleanup(os.environ.pop, "FAKE_ADB_PERMS", None)
         dev = Adb.connect()
         create_backup(dev, probe(dev).device_key)
         plan = create_tweak_plan(dev, ["device_config_undo", "cached_freezer", "captive_portal", "location_foreground"],
-                                 packages=["com.whatsapp"])
+                                 packages=["com.bright.flashlight"])
         rows = {r["row"]: r for r in plan["rows"]}
         self.assertEqual({k: v["status"] for k, v in rows.items()},
                          {"device_config_undo": "APPLY", "cached_freezer": "APPLY", "captive_portal": "APPLY",
-                          "location_foreground:com.whatsapp": "APPLY"})
+                          "location_foreground:com.bright.flashlight": "APPLY"})
+        self.assertEqual(create_tweak_plan(dev, ["location_foreground"], ["com.whatsapp"])["rows"][0]["status"], "UNSUPPORTED")
         apply_plan(dev, plan["plan_id"], list(rows), True)
+        from droidclean.tweaks import BG_LOCATION, perm_granted
+        self.assertFalse(perm_granted(dev, "com.bright.flashlight", 0, BG_LOCATION))        # a permission, not an op (I-30)
         ph = self.phone()
         self.assertNotIn("activity_manager/max_cached_processes", ph["device_config"])
         self.assertEqual(ph["settings"]["global/cached_apps_freezer"], "enabled")
         restore(dev, plan_id=plan["plan_id"], dry_run=False, confirm=True)
         self.assertEqual(self.phone()["device_config"]["activity_manager/max_cached_processes"], "256")   # back as it was
         self.assertNotIn("global/cached_apps_freezer", self.phone()["settings"])
+        self.assertTrue(perm_granted(dev, "com.bright.flashlight", 0, BG_LOCATION))
         r = flash_maintenance(dev, confirm=True)                     # the fake phone is charging
         self.assertTrue(self.phone()["idle_maint"])
         self.assertIn("write_latency_ms_after", r)
@@ -3325,6 +3334,79 @@ class TestRealAndroidFormats(unittest.TestCase):
         from droidclean.device import has_device_owner
         self.assertFalse(has_device_owner("  mPasswordOwner=-1\n  Device Owner Type: -1\n"))
         self.assertTrue(has_device_owner("Device Owner: \n  admin=ComponentInfo{com.corp/.Admin}\n  Device Owner Type: 0\n"))
+
+
+class TestRealAndroidWrites(Lote5Env):
+    """I-30: bugs found writing and undoing on a clean Android 13 emulator (18 dic 2026), with its real text."""
+
+    def test_microphone_switch_is_read_with_numbers(self):
+        from droidclean.tweaks import sensor_blocked
+        head = "SENSOR PRIVACY MANAGER STATE (dumpsys sensor_privacy)\n{\n  users={\n    user_id=0\n"
+        one = head + "    sensors={\n      sensor=1\n      toggles={\n        toggle_type=1\n        state_type=1\n        last_change=43\n      }\n    }\n  }\n}\n"
+        two = head + ("    sensors=[\n      {\n        sensor=1\n        toggles={\n          toggle_type=1\n          state_type=2\n        }\n      }\n"
+                      "      {\n        sensor=2\n        toggles={\n          toggle_type=1\n          state_type=1\n        }\n      }\n    ]\n  }\n}\n")
+        self.assertEqual([sensor_blocked(one, s) for s in ("microphone", "camera")], [True, False])
+        self.assertEqual([sensor_blocked(two, s) for s in ("microphone", "camera")], [False, True])
+        never = "SENSOR PRIVACY MANAGER STATE (dumpsys sensor_privacy)\n{\n  storage_implementation=com.android.server.X\n}\n"
+        self.assertIs(sensor_blocked(never, "microphone"), False)                        # Android 16, never switched
+        self.assertIsNone(sensor_blocked("something else", "microphone"))                # unknown is never «free»
+
+    def test_a_write_that_seems_ignored_is_still_given_back(self):
+        """The switch DID change but the phone's text was not understood: it must not stay muted."""
+        from unittest import mock
+        from droidclean import tweaks
+        from droidclean.actions import apply_plan
+        dev = self.ready()
+        plan = tweaks.create_tweak_plan(dev, ["block_mic_camera"])
+        with mock.patch.object(tweaks, "sensor_blocked", return_value=False):
+            r = apply_plan(dev, plan["plan_id"], ["block_mic_camera"], True)
+        self.assertEqual(r["results"][0]["result"], "rolled_back")
+        self.assertIn("microphone", r["results"][0]["reason"])                           # and it says which one
+        self.assertEqual(self.phone()["sensors"], [])
+
+    def test_late_changes_are_waited_for(self):
+        from droidclean.tweaks import settle
+        seen = iter(["allowed", "allowed", "disallowed"])
+        self.assertEqual(settle(lambda: next(seen), lambda v: v == "disallowed", (0, 0, 0)), "disallowed")
+
+    def test_unknown_op_and_hibernate_with_access(self):
+        from unittest import mock
+        from droidclean import tweaks
+        dev = self.ready()
+        self.assertIn("notificaciones", " ".join(tweaks.keeps_awake(dev, "com.systemservice", 0)))
+        row = tweaks.create_tweak_plan(dev, ["hibernate"], ["com.systemservice"])["rows"][0]
+        self.assertEqual(row["status"], "UNSUPPORTED", row)
+        with mock.patch.object(type(dev), "shell", lambda self, *a, **k: "Error: Unknown operation string: TURN_SCREEN_ON"):
+            self.assertIsNone(tweaks.read_appop(dev, "com.whatsapp", "TURN_SCREEN_ON", 0))
+
+    def test_full_screen_permission_is_kept_per_uid(self):
+        from droidclean.journal import undo_command
+        from droidclean.tweaks import appop_by_uid
+        class Adb16:
+            shell = staticmethod(lambda cmd, **k: "Uid mode: USE_FULL_SCREEN_INTENT: allow\nUSE_FULL_SCREEN_INTENT: ignore\n")
+        self.assertTrue(appop_by_uid(Adb16, "com.whatsapp", "USE_FULL_SCREEN_INTENT", 0))
+        e = {"action": "appop", "package": "com.whatsapp", "target": "USE_FULL_SCREEN_INTENT", "user": 0, "prior": {"mode": "allow", "uid": True}}
+        self.assertEqual(undo_command(e)[1][3:], ["--user", "0", "--uid", "com.whatsapp", "USE_FULL_SCREEN_INTENT", "allow"])
+
+    def test_channel_names_cut_by_android(self):
+        from droidclean.actions import apply_plan, restore
+        from droidclean.scan.channels import classify, cut_name
+        from droidclean.uiplan import _whole_name, create_ui_plan
+        self.assertEqual((cut_name("Ofe..."), cut_name("Ofertas"), cut_name("Cargando…")), ("Ofe", None, None))
+        self.assertEqual(classify("com.x.y", {"id": "promo", "name": "Ofe..."})[0], "unchecked")
+        self.assertEqual(_whole_name([{"text": "", "desc": "Ofertas y promociones"}, {"text": "Show notifications"}], "Ofe..."), "Ofertas y promociones")   # 16
+        page = [{"text": "Mensajes"}, {"text": "Mensajería"}]
+        self.assertIsNone(_whole_name(page, "Men..."))                                    # two candidates: never guess
+        os.environ["FAKE_UI_CUT_NAMES"] = "1"
+        self.addCleanup(os.environ.pop, "FAKE_UI_CUT_NAMES", None)
+        dev = self.ready()
+        plan = create_ui_plan(dev, channels=["com.game.fun:promo"])
+        self.assertEqual(plan["rows"][0]["status"], "ASK")
+        r = apply_plan(dev, plan["plan_id"], ["channel:com.game.fun:promo"], True)
+        self.assertEqual(r["done"], 1, r)
+        self.assertEqual(self.phone()["notif"]["com.game.fun"]["channels"]["promo"][1], 0)
+        self.assertEqual(restore(dev, plan["plan_id"], dry_run=False, confirm=True)["failed"], [])
+        self.assertGreater(self.phone()["notif"]["com.game.fun"]["channels"]["promo"][1], 0)
 
 
 class TestChanges(Lote10Env):

@@ -118,7 +118,7 @@ def stateful(cmd):
         if k + "#deleted" in st["settings"]:
             return "null\n"
         return None
-    m = re.fullmatch(r"cmd appops (get|set) --user (\d+) (\S+) ([A-Z_]+)(?: (\w+))?", cmd)
+    m = re.fullmatch(r"cmd appops (get|set) --user (\d+) (\S+) ([A-Z_]+)(?: (\w+))?(?: 2>&1)?", cmd)
     if m:
         op, user, pkg, name, mode = m.groups()
         k = f"{user}/{pkg}/{name}"
@@ -282,11 +282,17 @@ def stateful(cmd):
         return "activity\npackage\n" + ("sensor_privacy\n" if SDK >= 31 else "")
     m = re.fullmatch(r"cmd sensor_privacy (enable|disable) 0 (microphone|camera)", cmd)
     if m:
+        st["sensors_seen"] = sorted(set(st.get("sensors_seen", [])) | {m.group(2)})
         st["sensors"] = sorted(set(st["sensors"]) | {m.group(2)}) if m.group(1) == "enable" else sorted(set(st["sensors"]) - {m.group(2)})
         save_state(st)
         return ""
     if cmd == "dumpsys sensor_privacy":
-        return "".join(f"  {s}: enabled={'true' if s in st['sensors'] else 'false'}\n" for s in ("microphone", "camera"))
+        # real text, Android 13 emulator (I-30): only sensors ever switched, with numbers (1 microphone, 2 camera)
+        st.setdefault("sensors_seen", [])
+        rows = "".join(f"      {{\n        sensor={n}\n        toggles={{\n          toggle_type=1\n          state_type={1 if s in st['sensors'] else 2}\n"
+                       f"          last_change=432348\n        }}\n      }}\n" for n, s in ((1, "microphone"), (2, "camera"))
+                       if s in st["sensors"] or s in st["sensors_seen"])
+        return f"SENSOR PRIVACY MANAGER STATE (dumpsys sensor_privacy)\n{{\n  users={{\n    user_id=0\n    sensors=[\n{rows}    ]\n  }}\n}}\n"
     if cmd == "pm help 2>&1":
         return "Package manager (package) commands:\n" + ("  suspend-quarantine [--user USER_ID] PACKAGE\n" if SDK >= 35 else "")
     if cmd == "pm art cleanup 2>&1":
@@ -984,7 +990,9 @@ def shell(cmd: str) -> str:
         granted = "false" if f"0/{pkg}" in st.get("revoked", []) else "true"
         flags = "USER_SET|USER_FIXED" if f"0/{pkg}" in st.get("permfixed", []) else ""
         notif = f"        android.permission.POST_NOTIFICATIONS: granted={granted}, flags=[ {flags} ]\n"
-        return f"Packages:\n  Package [{pkg}] (abc):\n    versionName=1.0\n" + sus + "      runtime permissions:\n" + notif
+        asked = ("    requested permissions:\n      android.permission.TURN_SCREEN_ON\n      android.permission.USE_FULL_SCREEN_INTENT\n"
+                 if pkg == "com.free.cleaner.boost" else "")
+        return f"Packages:\n  Package [{pkg}] (abc):\n    versionName=1.0\n" + asked + sus + "      runtime permissions:\n" + notif
     return ""
 
 

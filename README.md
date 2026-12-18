@@ -65,7 +65,7 @@ $env:PYTHONPATH='src'; .\.venv\Scripts\python -m droidclean viewer     # http://
 | **Emulador Android 13** | [visor](demo/android-13/visor.png) | [PDF](demo/android-13/informe-completo.pdf) | [PDF](demo/android-13/hoja-cliente.pdf) |
 | **Emulador Android 16** | [visor](demo/android-16/visor.png) | [PDF](demo/android-16/informe-completo.pdf) | [PDF](demo/android-16/hoja-cliente.pdf) |
 
-Los emuladores son Android de verdad recién instalado y solo se leyeron. Por eso salen limpios: el simulado enseña lo que pasa cuando hay problemas.
+Los emuladores son Android de verdad recién instalado; en estas demos solo se leyeron. Por eso salen limpios: el simulado enseña lo que pasa cuando hay problemas.
 
 **Emulador con Android 16**
 ![Visor con Android 16](demo/android-16/visor.png)
@@ -83,7 +83,7 @@ Los emuladores son Android de verdad recién instalado y solo se leyeron. Por es
 
 ## Estado
 
-**Versión 0.1, en pruebas.** Más de 200 tests con un móvil simulado y 26 herramientas comprobadas, solo lectura, en emuladores de Android 10, 13 y 16. **Todavía no se ha probado en un móvil físico.** Úsalo bajo tu responsabilidad: no hay garantía.
+**Versión 0.1, en pruebas.** Más de 200 tests con un móvil simulado. En emuladores con Android de verdad: lectura en 10, 13 y 16, y cambios con su deshacer en 13 y 16 (desactivar apps, ajustes, permisos, notificaciones, cuarentena y script de emergencia). **Todavía no se ha probado en un móvil físico.** Úsalo bajo tu responsabilidad: no hay garantía.
 
 ## Licencia
 

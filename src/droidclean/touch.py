@@ -448,6 +448,12 @@ def parse_am_start(text: str) -> dict:
             "wait_ms": num(got["WaitTime"]), "this_ms": num(got["ThisTime"])}
 
 
+def _has_accessibility(adb: Adb, package: str) -> bool:
+    """Android takes the accessibility service away from an app that is force-stopped (real Android 13, I-30)."""
+    on = adb.shell("settings get secure enabled_accessibility_services").strip()
+    return any(c.split("/")[0] == package for c in on.split(":"))
+
+
 def measure_launch(adb: Adb, package: str, cold: bool = True) -> dict:
     """One launch with `am start -W` (O-01). Cold = `-S` (force-stop first: only apps the person chose; never
     protected, banking or role apps; never with the screen locked). Returns the parsed times."""
@@ -463,6 +469,8 @@ def measure_launch(adb: Adb, package: str, cold: bool = True) -> dict:
     from .entries import COMPONENT_RE
     if not COMPONENT_RE.match(comp):
         return {"package": package, "ok": False, "reason": "no tiene icono que abrir"}
+    if cold and _has_accessibility(adb, package):
+        raise Refused("Esa app tiene un servicio de accesibilidad encendido y cerrarla se lo quitaría: mídela con cold=false.")
     args = ["shell", "am", "start", "-W"] + (["-S"] if cold else []) + ["-n", shq(comp)]
     res = adb.run(*args, timeout=60)
     out = parse_am_start(res.stdout + res.stderr)
@@ -483,8 +491,11 @@ def app_stop(adb: Adb, package: str) -> dict:
     why = protection_reason(package, live_protection(probe(adb)))
     if why:
         raise Refused(f"No se cierra: {why}")
+    loses = _has_accessibility(adb, package)
     adb.run("shell", "am", "force-stop", package)
-    return {"stopped": package, "note": "Solo se cerró; vuelve a funcionar al abrirla."}
+    return {"stopped": package, "note": "Solo se cerró; vuelve a funcionar al abrirla." + (
+        " Android le ha quitado además su servicio de accesibilidad: si la persona lo usaba, se vuelve a encender en "
+        "Ajustes › Accesibilidad." if loses else "")}
 
 
 def swipe(adb: Adb, x1: float, y1: float, x2: float, y2: float, mode: str, ms: int = 300) -> dict:

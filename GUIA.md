@@ -2,7 +2,7 @@
 
 Todo lo necesario para usar droidclean: instalarlo, preparar el móvil, hablar con Claude y las **104 herramientas con todas sus opciones**. Presentación corta y capturas: [README](README.md).
 
-> **Estado:** probado con un móvil simulado (más de 200 tests) y, en **solo lectura**, con emuladores de Android 10, 13 y 16. **Todavía no con un móvil físico**, y los cambios solo se han probado en el simulado. Las primeras veces, ve despacio y mira el visor (§7).
+> **Estado:** probado con un móvil simulado (más de 200 tests) y con emuladores de Android de verdad: lectura en 10, 13 y 16, y cambios con su deshacer en 13 y 16. **Todavía no con un móvil físico.** Las primeras veces, ve despacio y mira el visor (§7).
 
 ## Índice
 1. [Qué es y qué hace](#1-qué-es-y-qué-hace) · 2. [Reglas que siempre se cumplen](#2-las-reglas-que-siempre-se-cumplen) · 3. [Lo que necesitas](#3-lo-que-necesitas) · 4. [Preparar el móvil](#4-preparar-el-móvil-una-vez) · 5. [Conectar con Claude](#5-conectar-droidclean-con-claude-servidor-mcp) · 6. [Una sesión normal](#6-cómo-es-una-sesión-normal) · 7. [El visor](#7-el-visor-en-vivo-ver-lo-que-hace-claude) · 8. [Las 104 herramientas](#8-qué-puedes-pedirle-a-claude-las-104-herramientas-por-tareas) · 9. [Casos habituales](#9-casos-habituales) · 10. [Emergencia](#10-emergencia-el-móvil-falla-después-de-una-limpieza) · 11. [Dónde guarda las cosas](#11-dónde-guarda-las-cosas-en-tu-pc) · 12. [Si algo falla](#12-si-algo-falla) · 13. [Línea de comandos y variables](#13-línea-de-comandos-y-variables) · 14. [Todas las opciones de cada herramienta](#14-todas-las-opciones-de-cada-herramienta) · 15. [Límites conocidos](#15-límites-conocidos)
@@ -514,8 +514,12 @@ Con Claude no hace falta escribirlas: las rellena según lo que le pidas. `oblig
 
 ## 15. Límites conocidos
 
-- **Sin probar en un móvil físico.** En los emuladores de Android 10, 13 y 16 se han probado 26 herramientas, solo lectura. En marcas con mucha capa propia (Xiaomi, OPPO, Samsung…) algún dato puede salir vacío: entonces se dice «no se pudo medir», nunca se inventa.
-- Las recetas de pantalla (Google, Xiaomi, vivo, OPPO, Honor) están **sin verificar**: si la página no coincide, no tocan nada.
+- **Sin probar en un móvil físico.** En emuladores se han probado la lectura (Android 10, 13 y 16) y los cambios con su deshacer (13 y 16). En marcas con mucha capa propia (Xiaomi, OPPO, Samsung…) algún dato puede salir vacío: entonces se dice «no se pudo medir», nunca se inventa.
+- Las recetas de pantalla de Xiaomi, vivo, OPPO y Honor están **sin verificar**. La de Google funciona en Android 13; en el emulador de Android 16 no acertó a pulsar. Si algo no coincide, no cambian nada.
+- **Nombres de los canales de notificación**: Android solo enseña las tres primeras letras. droidclean lee el nombre entero al abrir la página y, si resulta ser un aviso útil, no lo toca.
+- **Hibernar** no sirve con una app que lee las notificaciones o tiene accesibilidad: Android la despierta al momento. Antes hay que quitarle esos accesos (`disarm_plan`).
+- **Cerrar una app con accesibilidad** (`app_stop`) le quita ese servicio; se vuelve a encender en Ajustes › Accesibilidad.
+- Con el **ahorro de datos**, Android añade solo un botón a los ajustes rápidos, y ahí se queda al deshacer.
 - No es un antivirus permanente: revisa cuando conectas el móvil. El spyware de Estado (tipo Pegasus) no se puede detectar con fiabilidad por ADB.
 - Wi-Fi solo en Android 11 o más.
 - Escribir por pantalla: solo letras sin acentos.

@@ -116,8 +116,22 @@ def _channel_table(adb: Adb, pkg: str, user: int) -> dict | None:
             "names": {c["id"]: c["name"] for c in app["channels"]}}
 
 
-def _flip_channel(adb: Adb, p, pkg: str, cid: str, name: str, want: str, hooks: dict, sleep=None) -> dict:
-    """Open the channel page and flip its switch towards `want`. Returns flip_targets' result + route."""
+def _whole_name(nodes: list[dict], name: str) -> str | None:
+    """The channel's name as the page shows it. Android may give only its first letters («Ofe...», channels.cut_name): then
+    the ONE text that starts like that; none or several = None."""
+    from .scan.channels import cut_name
+    start = cut_name(name)
+    texts = {sw.norm_key(t): t for n in nodes for t in (n.get("desc"), n["text"]) if t}      # Android 16: only in the title bar's description
+    if start is None:
+        return texts.get(sw.norm_key(name))
+    hits = [t for t in texts.values() if t.casefold().startswith(start.casefold())]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _flip_channel(adb: Adb, p, pkg: str, cid: str, name: str, want: str, hooks: dict, sleep=None, seen: dict | None = None) -> dict:
+    """Open the channel page and flip its switch towards `want`. Returns flip_targets' result + route. `seen["name"]` gets the
+    whole name read on screen; a name that turns out to be a useful channel (orders, messages…) is never switched off."""
+    from .scan.channels import classify
     res = touch.open_entry(adb, p.brand, p.sdk, "channel", pkg, cid, sleep=sleep)
     route = "channel"
     if not res.get("opened"):
@@ -126,6 +140,18 @@ def _flip_channel(adb: Adb, p, pkg: str, cid: str, name: str, want: str, hooks: 
         if not res.get("opened"):
             return {"result": "not_opened", "items": [], "why": res.get("reason") or res.get("errors"), "route": route}
     geom = ui.geometry(adb)
+    for _ in range(4):                       # the first time, Settings is in front before its page is drawn (I-30)
+        nodes = ui.dump(adb)
+        whole = _whole_name(nodes, name)
+        if whole and sw.switch_rows(nodes, geom["height"]):
+            break
+        (sleep or time.sleep)(1)
+    if whole and whole != name:
+        if want == "off" and classify(pkg, {"id": cid, "name": whole})[0] == "other":
+            return {"result": "missing", "items": [], "route": route, "why": f"en pantalla se llama «{whole}»: es un aviso útil, no se toca"}
+        name = whole
+        if seen is not None:
+            seen["name"] = whole
     common = dict(dump=lambda: ui.dump(adb), tap=lambda x, y: touch.tap(adb, x, y), fg=lambda: ui.foreground(adb),
                   want=want, sleep=sleep, screen_h=geom["height"], min_rank=2, **hooks)
     out = sw.flip_targets(targets=[[name]], **common)
@@ -135,7 +161,7 @@ def _flip_channel(adb: Adb, p, pkg: str, cid: str, name: str, want: str, hooks: 
         nodes = ui.dump(adb)
         rows = sw.switch_rows(nodes, geom["height"])
         masters = [r for r in rows if sw.in_words(r["title"], "allow_master")]
-        shows_name = any(sw.norm_key(n["text"]) == sw.norm_key(name) for n in nodes if n["text"])
+        shows_name = any(sw.norm_key(name) in (sw.norm_key(n["text"]), sw.norm_key(n.get("desc"))) for n in nodes)
         if shows_name and len(masters) == 1:
             out = sw.flip_targets(targets=[[masters[0]["title"]]], **common)
     out["route"] = route
@@ -152,21 +178,22 @@ def _apply_channel(adb: Adb, p, journal: Journal, plan_id: str, row: dict, sleep
         return {"row": row["row"], "result": "already"}
     op_before = appop_mode(adb, pkg, user)
     name = before["names"][cid]
-    handle = {}
+    handle, seen = {}, {}
 
     def before_tap(item):
         handle["e"] = journal.add(plan_id, "ui_toggle", pkg, user,
-                                  {"on": True, "importance": before["channels"][cid], "title": name,
-                                   "menu": f"Ajustes > Notificaciones > {pkg} > {name}"},
+                                  {"on": True, "importance": before["channels"][cid], "title": seen.get("name", name),
+                                   "menu": f"Ajustes > Notificaciones > {pkg} > {seen.get('name', name)}"},
                                   target=f"channel:{cid}", new="off")
         return handle["e"]
 
-    flip = _flip_channel(adb, p, pkg, cid, name, "off", {"before_tap": before_tap}, sleep)
+    flip = _flip_channel(adb, p, pkg, cid, name, "off", {"before_tap": before_tap}, sleep, seen)
     after = _channel_table(adb, pkg, user)
     e = handle.get("e")
     out = {"row": row["row"], "route": flip.get("route"), "screen": [i.get("verdict") for i in flip.get("items", [])]}
     if flip["result"] in ("missing", "not_opened") or e is None:
-        out.update(result="not_found", reason="no se encontró el interruptor del canal en pantalla: nada se tocó")
+        out.update(result="not_found", reason=flip.get("why") if flip["result"] == "missing" and flip.get("why") else
+                   "no se encontró el interruptor del canal en pantalla: nada se tocó")
         return out
     if after is None:
         journal.set(e, "failed", "no se pudo releer el estado de notificaciones")

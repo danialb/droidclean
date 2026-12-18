@@ -35,7 +35,7 @@ from .journal import Journal
 from .scan import trust
 from .scan.permissions import parse_dump
 from .state import device_dir, write_json
-from .tweaks import _expected, _prior, battery_whitelist, current, read_setting, role_holders
+from .tweaks import _expected, _prior, battery_whitelist, current, keeps_awake, read_setting, role_holders
 
 ACTIONS = ("warning", "listener", "accessibility", "autofill", "battery", "roles", "hibernate")
 DEFAULT_ACTIONS = ("warning", "listener", "accessibility", "autofill", "battery", "roles")   # hibernate: on request
@@ -139,7 +139,10 @@ def create_disarm_plan(adb: Adb, packages: list[str], user: int = 0, actions: li
         if "battery" in actions and battery_whitelist(adb).get(pkg) == "user":      # H-09
             changes.append({"action": "battery_exempt", "package": pkg, "new": "normal", "user": user,
                             "what": "pierde la exención de ahorro de batería: ya no se queda despierta siempre (H-09)"})
-        if "hibernate" in actions and p.sdk >= 31:                                 # H-07
+        held = keeps_awake(adb, pkg, user) if "hibernate" in actions else []
+        if held and not {"listener", "accessibility"} <= set(actions):              # it would wake up at once (I-30)
+            row["notes"].append(f"no se hiberna: {' y '.join(held)} y Android la despertaría; pide también listener y accessibility")
+        elif "hibernate" in actions and p.sdk >= 31:                               # H-07
             changes.append({"action": "hibernate", "package": pkg, "new": "hibernating", "user": user,
                             "what": "hibernada: se para y no se despierta sola hasta que se abra (H-07)"})
         if "roles" in actions:
@@ -165,7 +168,7 @@ def create_disarm_plan(adb: Adb, packages: list[str], user: int = 0, actions: li
         row["changes"] = changes
         row["needs_protocol"] = bool(row["ioc"])
         if not changes or all(c["already"] for c in changes):
-            row["status"], row["reason"] = "SKIP", "no tiene nada que quitar (o ya está hecho)"
+            row["status"], row["reason"] = "SKIP", "; ".join(row["notes"]) or "no tiene nada que quitar (o ya está hecho)"
         elif any(len(c.get("candidates", [])) > 1 and not replacements.get(c["target"]) for c in changes if c["action"] == "role"):
             row["status"], row["reason"] = "ASK", "hay varias apps de fábrica para el rol: confirmar cuál (replacements)"
         else:

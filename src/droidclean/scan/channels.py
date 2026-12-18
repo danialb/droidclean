@@ -73,8 +73,21 @@ def parse(dump: str) -> list[dict]:
     return apps
 
 
+def cut_name(name: str) -> str | None:
+    """Recent Android (seen on 10, 13 and 16, I-30) shows only the first letters of a channel name («Ofe...») in `dumpsys notification`,
+    for privacy; the whole name needs --noredact, which droidclean never uses (rule 13). Returns the letters, or None if whole."""
+    return re.sub(r"(\.\.\.|…)$", "", name) if re.fullmatch(r".{1,3}(\.\.\.|…)", name) else None
+
+
 def classify(pkg: str, ch: dict) -> tuple[str, str]:
     """(kind, reason). kind: candidate | unchecked | web | other."""
+    kind, why = _classify(pkg, ch)
+    if kind == "candidate" and cut_name(ch["name"]) and not words()["ad_network_ids"].search(ch["id"]):
+        return "unchecked", f"su identificador es «{ch['id']}», pero Android solo enseña las primeras letras del nombre: que decida la persona"
+    return kind, why
+
+
+def _classify(pkg: str, ch: dict) -> tuple[str, str]:
     w = words()
     cid, name = ch["id"], ch["name"]
     if cid.startswith("web:"):

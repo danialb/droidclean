@@ -158,7 +158,7 @@ def undo_command(entry: dict) -> tuple[str, list[str]] | None:
         check_package(pkg)
         if not OP_RE.match(entry["target"]) or prior.get("mode") not in MODES:
             raise ValueError("bad appop entry")
-        return "shell", ["cmd", "appops", "set", "--user", u, pkg, entry["target"], prior["mode"]]
+        return "shell", ["cmd", "appops", "set", "--user", u, *(["--uid"] if prior.get("uid") else []), pkg, entry["target"], prior["mode"]]
     if a == "revoke":
         check_package(pkg)
         if not PERM_RE.match(entry["target"]):
