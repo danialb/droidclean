@@ -1,0 +1,43 @@
+{
+ "id": "xiaomi_browser_personalization",
+ "title": "Apagar contenido y anuncios personalizados del navegador de Xiaomi",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · 小米-HyperOS.md#6. 浏览器 / Xiaomi Pad 7 / 13 Ultra (página CustomizationPreferenceActivity)",
+ "families": [
+  "xiaomi"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "browser"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "个性化内容推荐",
+    "Recomendaciones de contenido personalizado",
+    "Personalized content recommendations"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "个性化内容推荐",
+     "Recomendaciones de contenido personalizado",
+     "Personalized content recommendations"
+    ],
+    [
+     "个性化广告推荐",
+     "Recomendaciones de anuncios personalizados",
+     "Personalized ad recommendations"
+    ]
+   ]
+  }
+ ],
+ "after": "Al apagar cada uno sale un aviso «Confirmar cierre» (ya en ui_words.confirm). El navegador puede pedir inicio de sesión de cuenta Xiaomi: «取消»."
+}

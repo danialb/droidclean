@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "droidclean"
+version = "0.1.0"
+description = "Clean and protect Android phones over ADB: ads, adware, spyware, bloatware. Driven by Claude through MCP."
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "NOTICE.md", "licenses/*"]
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp==2.3.0"]
+
+[project.scripts]
+droidclean = "droidclean.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

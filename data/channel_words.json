@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "generated": "2026-12-18",
+  "note": "Notification-channel triage vocabulary (F-2.6, N-ADC-15). Chinese rewritten as facts from android-ad-cleaner tool/channel_policy.py KW/SKIP/SERVICE_TERMS/VIVO_MARKETING/AD_NETWORK_TERMS/PHOTO_SPOT (no licence: not copied); en/es added by droidclean. Applied case-insensitively. A candidate is only a PROPOSAL: the person approves each channel.",
+  "marketing": "营销|活动|推荐|推广|热点|热门|资讯|新闻|福利|优惠|特惠|精选|精彩|运营|促销|红包|直播|种草|内容|头条|猜你|好物|权益|会员|签到|广告|營銷|活動|推薦|推廣|熱點|熱門|資訊|新聞|優惠|精選|營運|運營|促銷|紅包|種草|內容|頭條|權益|會員|簽到|廣告|recommend|promo|market|deal|news|topstory|upsell|offer|discount|sale|coupon|reward|tips|suggest|oferta|promoci|descuento|rebaja|cup[oó]n|novedad|noticia|recomenda|sugerencia|publicidad|anuncio|marketing|premio",
+  "service": "下载|更新|安装|上传|订单|物流|快递|交易|支付|付款|账号|安全|验证|通话|来电|消息|聊天|私信|评论|互动|提醒|闹钟|日程|天气预警|系统|前台|后台|服务运行|播放|媒体|上层显示|提取|传输|已共享|正在进行|发送|下載|安裝|上傳|訂單|快遞|帳號|驗證|通話|來電|訊息|評論|互動|鬧鐘|天氣預警|系統|後台|媒體|傳輸|正在進行|發送|download|update|install|upload|order|delivery|shipping|payment|transaction|account|security|verif|call|message|chat|comment|reminder|alarm|calendar|alert|system|foreground|background|playback|media|sync|backup|descarga|actualiza|instala|pedido|env[ií]o|pago|cuenta|seguridad|verifica|llamada|mensaje|chat|comentario|recordatorio|alarma|calendario|alerta|sistema|reproducci|copia",
+  "service_unchecked": "TETHERING|热点|ENVELOPE|红包|Auto lock|盗窃|hotspot|drive_mode|驾驶|securitypermission|权限建议|直播|ig_live|警告|告警|实时活动|赛事|护眼|清理加速|普通通知|推送通知|个性化提示|熱點|紅包|竊盜|盜竊|駕駛|權限建議|即時活動|實時活動|賽事|護眼|live|general|default|otros|other|misc",
+  "vendor_marketing_ids": "^VPushChannel_(?:0|4|6)$",
+  "ad_network_ids": "tencentadnet|adroi|pangle|admob|applovin|unityads|mintegral",
+  "protected_names": "找[机機]位|[机機]位推[荐薦]|推[荐薦][机機]位"
+}

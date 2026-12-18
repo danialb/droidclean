@@ -1,0 +1,47 @@
+{
+ "id": "oppo_video_personalization",
+ "title": "Apagar anuncios y contenido personalizados de OPPO Vídeo",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · OPPO-ColorOS.md#7. 视频 / PLR110 / PYB110 / PMX110 (enlace yoli://)",
+ "families": [
+  "oppo"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "video_deeplink"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "个性化管理",
+    "Gestión personalizada"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "个性化管理",
+    "个性化内容管理"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "个性化广告推荐",
+     "Anuncios personalizados"
+    ],
+    [
+     "个性化内容推荐",
+     "Contenido personalizado"
+    ]
+   ]
+  }
+ ],
+ "after": "En ColorOS 16 el título es «个性化内容管理» y solo hay un interruptor «个性化推荐»."
+}

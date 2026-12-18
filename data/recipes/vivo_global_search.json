@@ -1,0 +1,71 @@
+{
+ "id": "vivo_global_search",
+ "title": "Apagar recomendaciones de la búsqueda global de vivo",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · vivo-OriginOS.md#3. 全局搜索",
+ "families": [
+  "vivo"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "search"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "首页展示内容",
+    "Contenido de la portada"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "首页展示内容",
+    "Contenido de la portada"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "搜索框推荐词",
+     "Palabras sugeridas del cuadro"
+    ],
+    [
+     "推荐卡片",
+     "Tarjetas recomendadas"
+    ]
+   ]
+  },
+  {
+   "op": "back"
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "个性化内容",
+    "Contenido personalizado"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "广告个性化",
+     "Personalización de anuncios"
+    ]
+   ]
+  },
+  {
+   "op": "back"
+  }
+ ],
+ "after": "En Android 17 / X Fold6 / V2324HA faltan 推荐热搜榜单 y a veces 搜索框推荐词; si falta algún objetivo no se toca nada de esa página."
+}

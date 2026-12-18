@@ -1,0 +1,15 @@
+{
+  "id": "xiaomi_ad_services",
+  "title": "Apagar las recomendaciones de anuncios personalizados de Xiaomi/HyperOS",
+  "pieces": "S-33, F-5.9",
+  "source": "android-ad-cleaner tool/entries.py ENTRIES['xiaomi']['系统广告'] (direct page com.android.settings/.ad.AdServiceSettings, expect «个性化广告推荐»); rewritten as facts",
+  "families": ["xiaomi"],
+  "verified": false,
+  "steps": [
+    {"op": "open", "entry": "system_ads"},
+    {"op": "wait_text", "any": ["个性化广告推荐", "Personalized ad recommendations", "Recomendaciones de anuncios personalizados", "Recomendaciones personalizadas de anuncios"], "timeout": 10},
+    {"op": "switches", "want": "auto", "tap": "switch",
+     "targets": [["个性化广告推荐", "Personalized ad recommendations", "Recomendaciones de anuncios personalizados", "Recomendaciones personalizadas de anuncios"]]}
+  ],
+  "after": "Xiaomi avisa de que apagarlo «no reduce el número de anuncios»: es cierto, solo deja de usar tu perfil. Para menos anuncios, el ajuste ads_xiaomi de tweak_plan y el plan de anuncios."
+}

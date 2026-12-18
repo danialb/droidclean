@@ -1,0 +1,17 @@
+{
+  "id": "vivo_ad_privacy",
+  "title": "Apagar anuncios y recomendaciones personalizados de vivo",
+  "pieces": "S-33, F-5.9",
+  "source": "android-ad-cleaner tool/entries.py ENTRIES['vivo']['系统广告'] (com.android.settings/.Settings$AdAndPrivacyActivityForOsTwo: «个性化广告、个性化推荐、智能推荐服务三个开关在同一页»); rewritten as facts",
+  "families": ["vivo"],
+  "verified": false,
+  "steps": [
+    {"op": "open", "entry": "system_ads"},
+    {"op": "wait_text", "any": ["智能推荐服务", "个性化广告", "Personalized ads", "Anuncios personalizados"], "timeout": 10},
+    {"op": "switches", "want": "auto", "tap": "switch",
+     "targets": [["个性化广告", "Personalized ads", "Anuncios personalizados"],
+                 ["个性化推荐", "Personalized recommendations", "Recomendaciones personalizadas"],
+                 ["智能推荐服务", "Smart recommendation service", "Servicio de recomendaciones inteligentes"]]}
+  ],
+  "after": ""
+}

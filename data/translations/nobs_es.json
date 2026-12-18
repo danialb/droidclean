@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "note": "Traducción al español, escrita por droidclean, de los nombres y motivos en chino de NoBS-Android rules/*.json (MIT). tools/build_packages.py la aplica como campo `es`; el original `zh` se conserva.",
+  "entries": {
+    "com.android.adservices.api": {"name": "API de AdServices de Android", "what": "Privacy Sandbox de Android: seguimiento publicitario entre apps"},
+    "com.android.ext.adservices.api": {"name": "API extendida de AdServices", "what": "Componente del sistema para atribuir anuncios"},
+    "com.bbk.iqoo.logsystem": {"name": "Servicio de registros y diagnóstico de vivo/iQOO", "what": "Recoge registros de depuración del sistema y los sube a la nube"},
+    "com.mfashiongallery.emag": {"name": "Carrusel de la pantalla de bloqueo de Xiaomi", "what": "Fondos de bloqueo con anuncios y descargas en segundo plano sin avisar"},
+    "com.miui.hybrid.accessory": {"name": "Motor auxiliar de quick apps", "what": "Proceso acompañante de las quick apps en segundo plano"},
+    "com.nearme.instant.platform": {"name": "Servicio de quick apps", "what": "Carga en silencio quick apps sin instalar (usadas por anuncios)", "breaks": "Las tarjetas del panel de la izquierda (seguimiento de paquetes) dejan de abrir sus detalles (android-ad-cleaner)"},
+    "com.nearme.statistics.rom": {"name": "Estadísticas de ColorOS", "what": "Envía estadísticas y telemetría del uso del móvil"},
+    "com.opos.ads": {"name": "Red de anuncios de OPPO (OPOS Ads)", "what": "Motor de anuncios del sistema de ColorOS y su segmentación"},
+    "com.vivo.appfilter": {"name": "Filtro de recomendaciones de la tienda de vivo", "what": "Servicio integrado que distribuye apps recomendadas"},
+    "com.vivo.browser.novel.widget": {"name": "Widget de novelas gratis del navegador", "what": "Widget promocional de lectura de novelas en el inicio"},
+    "com.vivo.game": {"name": "Centro de juegos de vivo", "what": "Promoción de juegos integrada e invitaciones a descargarlos"},
+    "com.vivo.gamecube": {"name": "Componente promocional Game Cube", "what": "Noticias y recomendaciones de juegos"},
+    "com.vivo.globalsearch": {"name": "Búsqueda global", "what": "Búsqueda al deslizar hacia abajo en el inicio", "breaks": "Desactivada, ya no se pueden buscar apps del móvil deslizando hacia abajo en el inicio"},
+    "com.vivo.hiboard": {"name": "Inicio inteligente (panel de la izquierda)", "what": "Panel con noticias sin fin a la izquierda del inicio", "breaks": "Desactivado, el panel de la izquierda desaparece entero"},
+    "com.vivo.magazine": {"name": "Revista de la pantalla de bloqueo", "what": "Anuncios y noticias en los fondos de la pantalla de bloqueo"},
+    "com.vivo.nps": {"name": "Telemetría de satisfacción del usuario", "what": "Siempre en segundo plano: registra el uso y lo envía"},
+    "com.vlife.vivo.wallpaper": {"name": "Fondos animados vLife", "what": "Fondos animados de un socio comercial preinstalados"},
+    "com.xiaomi.gamecenter": {"name": "Centro de juegos de Xiaomi", "what": "Recomendaciones de juegos y ventanas de marketing"},
+    "com.yozo.vivo.office": {"name": "Yozo Office preinstalado", "what": "Suite ofimática de terceros preinstalada que se queda en segundo plano"}
+  }
+}

@@ -1,0 +1,93 @@
+{
+ "id": "oppo_search_recommendations",
+ "title": "Apagar recomendaciones del buscador desplegable de OPPO/ColorOS 17",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · OPPO-ColorOS.md#3. 下拉搜索 / PMX110 / PMA110 (criterio de 2026-11-05: datos de búsqueda se conservan)",
+ "families": [
+  "oppo"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "search_scheme"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "搜索范围",
+    "Ámbito de búsqueda",
+    "Search scope"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "搜索范围",
+    "Ámbito de búsqueda"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "个性化推荐",
+     "Recomendaciones personalizadas"
+    ],
+    [
+     "精选资讯",
+     "Noticias destacadas"
+    ]
+   ]
+  },
+  {
+   "op": "back"
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "功能管理",
+    "Gestión de funciones"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "搜索框提示词",
+     "Palabras sugeridas del cuadro de búsqueda"
+    ]
+   ]
+  },
+  {
+   "op": "back"
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "隐私",
+    "Privacidad"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "个性化推荐",
+     "Recomendaciones personalizadas"
+    ]
+   ]
+  },
+  {
+   "op": "back"
+  }
+ ],
+ "after": "No apagar 榜单/小说/购物 (son fuentes) ni «APP内搜索». No suspender com.heytap.quicksearchbox o la acción abre «app suspendida»."
+}

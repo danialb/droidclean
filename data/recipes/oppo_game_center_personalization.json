@@ -1,0 +1,50 @@
+{
+ "id": "oppo_game_center_personalization",
+ "title": "Apagar recomendaciones personalizadas del Centro de juegos de OPPO",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · OPPO-ColorOS.md#8. 游戏中心 (PMX110, PLG110)",
+ "families": [
+  "oppo"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "game_center"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "隐私开关设置",
+    "Ajustes de privacidad"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "隐私开关设置",
+    "Ajustes del interruptor de privacidad"
+   ]
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "个性化推荐管理",
+    "Gestión de recomendaciones personalizadas"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "个性化推荐",
+     "Recomendaciones personalizadas"
+    ]
+   ]
+  }
+ ],
+ "after": "El título «隐私» de esa página es un encabezado, no se puede pulsar; omitir el aviso de «页面升级» con «我知道了»."
+}

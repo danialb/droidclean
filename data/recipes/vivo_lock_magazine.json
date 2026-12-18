@@ -1,0 +1,40 @@
+{
+ "id": "vivo_lock_magazine",
+ "title": "Apagar la revista de bloqueo de vivo",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · vivo-OriginOS.md#6. 阅图锁屏 (+ V2361A: el orden entre los dos interruptores es inverso)",
+ "families": [
+  "vivo"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "lock_magazine"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "阅图锁屏",
+    "Revista de bloqueo"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "阅图锁屏",
+     "Revista de bloqueo"
+    ],
+    [
+     "锁屏横滑进入阅图",
+     "Deslizar en el bloqueo para entrar a la revista"
+    ]
+   ]
+  }
+ ],
+ "after": "Apagar uno arrastra al otro; puede salir «保持开启 / 关闭» o «确认关闭». El fondo de pantalla no cambia."
+}

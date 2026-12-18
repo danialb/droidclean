@@ -1,0 +1,37 @@
+{
+ "id": "honor_smart_recommendation",
+ "title": "Apagar el servicio de recomendación inteligente de Honor",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · 荣耀-MagicOS.md#1. 系统：广告与隐私; 入口速查.md (IntelligentRecommendActivity)",
+ "families": [
+  "honor"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "recommend"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "智能推荐服务",
+    "Servicio de recomendación inteligente"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "智能推荐服务",
+     "Servicio de recomendación inteligente",
+     "Smart recommendation service"
+    ]
+   ]
+  }
+ ],
+ "after": ""
+}

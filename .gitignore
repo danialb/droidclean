@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+# device state never goes in the repo (lives in ~/.droidclean/)
+.droidclean/
+*.apk.quarantine
+# internal working notes: not published (the public guide is GUIA.md)
+docs/
+/CLAUDE.md
+/data/README.md
+.claude/
+/tools/merge_report.py

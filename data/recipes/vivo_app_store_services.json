@@ -1,0 +1,79 @@
+{
+ "id": "vivo_app_store_services",
+ "title": "Apagar los huecos promocionales de la tienda de vivo",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · vivo-OriginOS.md#4. 应用商店 / V2324HA / V1986A",
+ "families": [
+  "vivo"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "app_store"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "关于",
+    "Acerca de"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "关于",
+    "Acerca de"
+   ]
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "服务管理",
+    "Gestión de servicios"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "签到有礼",
+     "Regalo por registro"
+    ],
+    [
+     "顶部轮播图",
+     "Carrusel superior"
+    ],
+    [
+     "顶部栏目",
+     "Columnas superiores"
+    ],
+    [
+     "开屏",
+     "Pantalla de arranque"
+    ],
+    [
+     "摇一摇",
+     "Agitar"
+    ],
+    [
+     "悬浮球",
+     "悬浮窗",
+     "Bola flotante",
+     "Ventana flotante"
+    ],
+    [
+     "限时推广",
+     "Promoción limitada"
+    ]
+   ]
+  },
+  {
+   "op": "back"
+  }
+ ],
+ "after": "Se deben conservar 我的服务 / 空间清理. En V1986A la fila «关于» solo responde pulsando su subtítulo (centro); en V2417A la página de ajustes no está exportada."
+}

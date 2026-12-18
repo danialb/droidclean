@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "generated": "2026-12-18",
+  "note": "Words the screen code uses to decide what it may tap (N-ADC-03, N-ADC-04, N-MCP-07, F-5.8). Chinese entries rewritten as facts from android-ad-cleaner (no licence: not copied): tool/phone/dismisser.py DISMISS/UPDATE_TITLE, tool/phone/screen.py CONFIRM/PERMISSION_CONTROLLERS, tool/channel_decide.py ALLOW, recipe_lib/shared.py:151 consent; en/es added by droidclean (verificar wording on real phones). Matching is done after normalising (switches.norm_key).",
+  "dismiss": {
+    "zh": ["以后再说", "暂不更新", "暂不", "取消", "我知道了", "跳过", "禁止", "不再提示", "不同意"],
+    "en": ["Not now", "Later", "Maybe later", "Skip", "Cancel", "No thanks", "No, thanks", "Got it", "Close", "Dismiss", "Remind me later"],
+    "es": ["Ahora no", "Más tarde", "Quizás más tarde", "Omitir", "Saltar", "Cancelar", "No, gracias", "Entendido", "Cerrar", "Descartar", "Recordármelo más tarde"]
+  },
+  "deny_permission": {
+    "zh": ["拒绝", "不允许"],
+    "en": ["Deny", "Don't allow", "Do not allow"],
+    "es": ["Denegar", "No permitir", "Rechazar"]
+  },
+  "never_tap_on_permission_page": {
+    "zh": ["拒绝且不再询问", "不再询问"],
+    "en": ["Deny & don't ask again", "Don't ask again"],
+    "es": ["Denegar y no volver a preguntar", "No volver a preguntar"]
+  },
+  "consent_abort": {
+    "zh": ["同意", "同意并继续", "同意并使用", "允许", "开始使用"],
+    "en": ["Agree", "I agree", "Accept", "Accept all", "Agree and continue", "Allow", "Get started", "Install", "Update", "Subscribe", "Buy", "Pay", "Start free trial"],
+    "es": ["Acepto", "Aceptar", "Aceptar todo", "Aceptar y continuar", "Estoy de acuerdo", "Permitir", "Empezar", "Instalar", "Actualizar", "Suscribirse", "Comprar", "Pagar", "Probar gratis"]
+  },
+  "forbidden_tap": {
+    "zh": ["允许", "同意", "安装", "购买", "支付", "付款", "激活此设备管理应用", "卸载", "清除数据", "恢复出厂设置"],
+    "en": ["Allow", "Accept", "Agree", "Install", "Buy", "Pay", "Purchase", "Subscribe", "Activate this device admin app", "Activate", "Uninstall", "Clear data", "Clear storage", "Factory reset", "Erase all data", "Delete", "Remove account", "Sign in", "Log in"],
+    "es": ["Permitir", "Aceptar", "Acepto", "Instalar", "Comprar", "Pagar", "Suscribirse", "Activar este administrador", "Activar la app de administración de dispositivos", "Activar", "Desinstalar", "Borrar datos", "Borrar almacenamiento", "Restablecer datos de fábrica", "Borrar todos los datos", "Eliminar", "Quitar cuenta", "Iniciar sesión"]
+  },
+  "forbidden_packages": ["com.android.permissioncontroller", "com.google.android.permissioncontroller", "com.android.packageinstaller", "com.google.android.packageinstaller", "com.android.vending", "com.google.android.gsf.login", "com.android.credentialmanager", "com.google.android.gms.auth"],
+  "forbidden_activities": ["DeviceAdminAdd", "AddAccountSettings", "ChooseLockGeneric", "ChooseLockPassword", "ConfirmLockPassword", "ConfirmLockPattern", "MasterClear", "ResetDashboard", "PaymentActivity", "PurchaseActivity", "BillingActivity"],
+  "permission_controllers": ["com.android.permissioncontroller", "com.google.android.permissioncontroller"],
+  "confirm": {
+    "zh": ["确定", "確定", "关闭", "關閉", "仍要关闭", "仍要關閉", "确认关闭", "確認關閉", "确认", "確認", "继续关闭", "繼續關閉", "关闭推荐", "關閉推薦", "仍然关闭", "仍然關閉"],
+    "en": ["OK", "Turn off", "Disable", "Confirm", "Yes"],
+    "es": ["Aceptar", "Desactivar", "Apagar", "Confirmar", "Sí"]
+  },
+  "allow_master": {
+    "zh": ["允许通知", "显示通知", "允許通知", "顯示通知"],
+    "en": ["Allow notifications", "Show notifications", "All notifications"],
+    "es": ["Permitir notificaciones", "Mostrar notificaciones", "Todas las notificaciones"]
+  },
+  "state_suffixes": [",开启", ",关闭", "，开启", "，关闭", ",已开启", ",已关闭", ", On", ", Off", ", Activado", ", Desactivado", ", Encendido", ", Apagado"],
+  "close_icon_re": "close|关闭|跳过|skip|cancel|dismiss|cerrar|omitir|saltar|iv_x\\b|btn_x\\b|ic_close",
+  "back_labels": ["返回", "back", "navigate up", "atrás", "volver", "subir"],
+  "update_title_re": "检测到新版本|发现新版本|版本更新提示|new version|nueva versión|actualización disponible|update available"
+}

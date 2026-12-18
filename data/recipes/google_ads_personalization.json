@@ -1,0 +1,16 @@
+{
+  "id": "google_ads_personalization",
+  "title": "Que Google no personalice los anuncios (ID de publicidad)",
+  "pieces": "S-42, N-ADC-31, F-5.9",
+  "source": "android-ad-cleaner docs/清单/三星-OneUI.md (Samsung con GMS: el interruptor «no personalizar» se pone en ON tocando el título de la fila y luego OK); rewritten as facts",
+  "families": ["*"],
+  "requires_package": "com.google.android.gms",
+  "verified": false,
+  "steps": [
+    {"op": "open", "entry": "google_ads"},
+    {"op": "wait_text", "any": ["Anuncios", "Ads", "广告", "ID de publicidad", "Advertising ID"], "timeout": 10},
+    {"op": "switches", "want": "auto", "tap": "title",
+     "targets": [["Inhabilitar personalización de anuncios", "Desactivar personalización de anuncios", "Opt out of Ads Personalization", "Opt out of ads personalization", "选择停用广告个性化功能"]]}
+  ],
+  "after": "En Android 12+ Google cambia esta página por «Eliminar ID de publicidad»: si sale ese botón, que lo pulse la persona (Google deja de dar un ID a las apps; no se puede deshacer, solo pedir uno nuevo). La receta no lo pulsa."
+}

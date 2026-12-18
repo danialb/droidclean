@@ -1,0 +1,807 @@
+{
+ "version": 1,
+ "generated": "2026-12-18",
+ "note": "Settings pages droidclean may open (F-5.6, F-5.7). Only these: there is no free deep link (INFORME-adb-mcp §6). Brand entries rewritten as facts from android-ad-cleaner tool/entries.py ENTRIES/FAMILY (no licence: not copied; each came from a model script there); Samsung routines from android-cleanup SKILL.md step 3 (MIT); generic Android actions from the Android Settings API. `verified:false` = not yet seen on our test phones (verificar). Menu paths in Spanish are translations: the words on a real phone may differ.",
+ "families": {
+  "xiaomi": [
+   "xiaomi",
+   "redmi",
+   "poco"
+  ],
+  "oppo": [
+   "oppo",
+   "oneplus",
+   "realme"
+  ],
+  "vivo": [
+   "vivo",
+   "iqoo"
+  ],
+  "honor": [
+   "honor"
+  ],
+  "huawei": [
+   "huawei"
+  ],
+  "meizu": [
+   "meizu"
+  ],
+  "samsung": [
+   "samsung"
+  ],
+  "freeme": [
+   "freeme",
+   "coolpad"
+  ],
+  "motorola": [
+   "motorola"
+  ],
+  "sony": [
+   "sony"
+  ],
+  "nokia": [
+   "nokia",
+   "hmd"
+  ],
+  "asus": [
+   "asus"
+  ],
+  "zte": [
+   "zte",
+   "nubia"
+  ],
+  "lenovo": [
+   "lenovo"
+  ],
+  "tcl": [
+   "tcl",
+   "alcatel"
+  ],
+  "nothing": [
+   "nothing"
+  ],
+  "transsion": [
+   "tecno",
+   "infinix",
+   "itel"
+  ],
+  "ulefone": [
+   "ulefone",
+   "rugone"
+  ],
+  "blackview": [
+   "blackview"
+  ]
+ },
+ "generic": {
+  "app_details": {
+   "title": "Información de la app",
+   "action": "android.settings.APPLICATION_DETAILS_SETTINGS",
+   "data": "package:{package}",
+   "needs": [
+    "package"
+   ],
+   "verified": true
+  },
+  "app_notifications": {
+   "title": "Notificaciones de una app",
+   "action": "android.settings.APP_NOTIFICATION_SETTINGS",
+   "extras": {
+    "android.provider.extra.APP_PACKAGE": "{package}"
+   },
+   "needs": [
+    "package"
+   ],
+   "min_sdk": 26,
+   "verified": true
+  },
+  "channel": {
+   "title": "Un canal de notificación de una app",
+   "action": "android.settings.CHANNEL_NOTIFICATION_SETTINGS",
+   "extras": {
+    "android.provider.extra.APP_PACKAGE": "{package}",
+    "android.provider.extra.CHANNEL_ID": "{channel}"
+   },
+   "needs": [
+    "package",
+    "channel"
+   ],
+   "min_sdk": 26,
+   "verified": true
+  },
+  "default_apps": {
+   "title": "Apps predeterminadas",
+   "action": "android.settings.MANAGE_DEFAULT_APPS_SETTINGS",
+   "verified": true
+  },
+  "accessibility": {
+   "title": "Accesibilidad",
+   "action": "android.settings.ACCESSIBILITY_SETTINGS",
+   "verified": true
+  },
+  "security": {
+   "title": "Seguridad (administradores del dispositivo, apps de confianza)",
+   "action": "android.settings.SECURITY_SETTINGS",
+   "verified": true
+  },
+  "overlay": {
+   "title": "Mostrar sobre otras apps",
+   "action": "android.settings.action.MANAGE_OVERLAY_PERMISSION",
+   "verified": true
+  },
+  "notification_listeners": {
+   "title": "Acceso a notificaciones",
+   "action": "android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS",
+   "verified": true
+  },
+  "usage_access": {
+   "title": "Acceso al uso",
+   "action": "android.settings.USAGE_ACCESS_SETTINGS",
+   "verified": true
+  },
+  "install_unknown": {
+   "title": "Instalar apps desconocidas",
+   "action": "android.settings.MANAGE_UNKNOWN_APP_SOURCES",
+   "verified": true
+  },
+  "apps": {
+   "title": "Lista de apps",
+   "action": "android.settings.MANAGE_APPLICATIONS_SETTINGS",
+   "verified": true
+  },
+  "developer": {
+   "title": "Opciones de desarrollador",
+   "action": "android.settings.APPLICATION_DEVELOPMENT_SETTINGS",
+   "verified": true
+  },
+  "google_ads": {
+   "title": "ID de publicidad de Google (S-42, N-ADC-31)",
+   "component": "com.google.android.gms/.adid.settings.AdsSettingsActivity",
+   "alt_action": "com.google.android.gms.settings.ADS_PRIVACY",
+   "requires_package": "com.google.android.gms",
+   "menu": "Ajustes > Google > Todos los servicios > Anuncios > Privacidad de anuncios (antes: Ajustes > Google > Anuncios)",
+   "expect_package": "com.google.android.gms",
+   "verified": false
+  },
+  "ad_privacy": {
+   "title": "Privacidad de anuncios de Android (temas y medición, 13+)",
+   "action": "android.adservices.ui.SETTINGS",
+   "min_sdk": 33,
+   "menu": "Ajustes > Seguridad y privacidad > Privacidad > Anuncios",
+   "verified": false
+  },
+  "samsung_routines": {
+   "title": "Modos y rutinas de Samsung (F-2.4)",
+   "action": "com.samsung.android.app.routines.action.LAUNCH_ROUTINE_TAB",
+   "package": "com.samsung.android.app.routines",
+   "requires_package": "com.samsung.android.app.routines",
+   "expect_package": "com.samsung.android.app.routines",
+   "verified": false
+  }
+ },
+ "brand": {
+  "xiaomi": {
+   "system_ads": {
+    "title": "Anuncios del sistema (servicio de anuncios)",
+    "menu": "Ajustes > Privacidad y seguridad > Más ajustes de seguridad > Servicios de anuncios",
+    "component": "com.android.settings/.ad.AdServiceSettings",
+    "verified": false
+   },
+   "app_store": {
+    "title": "Ajustes de la tienda de Xiaomi",
+    "menu": "Tienda > Yo > Ajustes",
+    "component": "com.xiaomi.market/.ui.MarketPreferenceActivity",
+    "verified": false
+   },
+   "security_app": {
+    "title": "Ajustes de Seguridad (gestor del móvil)",
+    "menu": "Seguridad > engranaje (privacidad al final)",
+    "component": "com.miui.securitycenter/com.miui.securityscan.ui.settings.SettingsActivity",
+    "verified": false
+   },
+   "downloads": {
+    "title": "Recomendaciones de Descargas",
+    "menu": "Descargas > Más > Ajustes",
+    "component": "com.android.providers.downloads.ui/.activity.InfoFlowSettingActivity",
+    "verified": false
+   },
+   "themes": {
+    "title": "Temas",
+    "menu": "Temas > Yo > Ajustes",
+    "component": "com.android.thememanager/.ThemeResourceProxyTabActivity",
+    "verified": false
+   },
+   "browser": {
+    "title": "Navegador de Xiaomi: recomendaciones personalizadas",
+    "menu": "Navegador > Menú > Ajustes",
+    "component": "com.android.browser/.preferences.activity.CustomizationPreferenceActivity",
+    "verified": false
+   },
+   "search": {
+    "title": "Búsqueda global",
+    "menu": "Deslizar abajo en el inicio > engranaje",
+    "component": "com.android.quicksearchbox/.preferences.SearchSettingsPreferenceActivity",
+    "verified": false
+   },
+   "app_vault": {
+    "title": "Panel de la izquierda (App Vault)",
+    "menu": "Panel izquierdo > Ajustes",
+    "component": "com.miui.personalassistant/.settings.PASettingActivity",
+    "verified": false
+   },
+   "browser_settings": {
+    "title": "Ajustes principales del navegador",
+    "menu": "Navegador → Menú o Yo → Ajustes (Privacidad y seguridad al final)",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 小米-HyperOS.md#6. 浏览器 / 入口速查.md#小米",
+    "component": "com.android.browser/.BrowserSettingsActivity"
+   },
+   "calendar_ux": {
+    "title": "Calendario: plan de experiencia de usuario (Promoción de contenido)",
+    "menu": "Calendario → Ajustes → Plan de experiencia de usuario",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#小米 天气和日历",
+    "component": "com.android.calendar/.settings.UserExperienceActionBarActivity"
+   },
+   "calendar_settings": {
+    "title": "Ajustes del Calendario",
+    "menu": "Calendario → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#小米 天气和日历 (MIX Flip 2)",
+    "component": "com.android.calendar/.settings.CalendarActionbarSettingsActivity"
+   },
+   "weather_settings": {
+    "title": "Ajustes del Tiempo",
+    "menu": "Tiempo → Más ajustes → Ajustes → Plan de experiencia de usuario",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 小米-HyperOS.md#Xiaomi 13 的差异 (com.miui.weather2.ActivitySet)",
+    "component": "com.miui.weather2/.ActivitySet"
+   },
+   "global_cleaner_settings": {
+    "title": "Limpiador (ROM global)",
+    "menu": "Limpiador → engranaje",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 小米-HyperOS.md#海外版 HyperOS",
+    "component": "com.miui.cleaner/com.miui.optimizecenter.settings.SettingsActivity"
+   },
+   "global_minus_screen": {
+    "title": "Pantalla minus uno (ROM global)",
+    "menu": "Lenta de widgets → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 小米-HyperOS.md#海外版 HyperOS",
+    "component": "com.mi.globalminusscreen/.settings.PASettingActivity"
+   },
+   "global_getapps": {
+    "title": "GetApps (ROM global)",
+    "menu": "GetApps → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 小米-HyperOS.md#海外版 HyperOS",
+    "component": "com.xiaomi.mipicks/com.xiaomi.market.ui.MarketPreferenceActivity"
+   },
+   "global_browser": {
+    "title": "Navegador (ROM global)",
+    "menu": "Navegador → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 小米-HyperOS.md#海外版 HyperOS (subpáginas no exportadas)",
+    "component": "com.mi.globalbrowser/com.android.browser.BrowserSettingsActivity"
+   },
+   "theme_privacy": {
+    "title": "Temas: ajustes y privacidad",
+    "menu": "Temas → Yo → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 小米-HyperOS.md#MIX Flip 2 / Xiaomi 13 (en esos modelos)",
+    "component": "com.android.thememanager/.ThemePreferenceActivity"
+   }
+  },
+  "oppo": {
+   "search": {
+    "title": "Búsqueda del inicio",
+    "menu": "Deslizar abajo en el inicio > Ajustes (abajo del todo)",
+    "component": "com.heytap.quicksearchbox/.ui.activity.SearchHomeActivity",
+    "verified": false
+   },
+   "app_store": {
+    "title": "Ajustes de la tienda de OPPO/realme",
+    "menu": "Tienda > Yo > engranaje",
+    "component": "com.heytap.market/com.heytap.market.mine.cn.setting.ui.SettingActivity",
+    "action": "oppo.intent.action.APP_SETTINGS",
+    "package": "com.heytap.market",
+    "verified": false
+   },
+   "browser": {
+    "title": "Ajustes del navegador de OPPO/realme",
+    "menu": "Navegador > ☰ o Yo > Ajustes",
+    "component": "com.heytap.browser/.settings.component.BrowserPreferencesPage",
+    "action": "oppo.intent.action.APP_SETTINGS",
+    "package": "com.heytap.browser",
+    "keep_task": true,
+    "verified": false
+   },
+   "ad_tracking": {
+    "title": "Seguimiento de anuncios (buscar en Ajustes)",
+    "menu": "Ajustes > Privacidad (ColorOS 17: Privacidad y seguridad) > Identificadores y anuncios > Seguimiento de anuncios",
+    "search": "anuncios",
+    "verified": false
+   },
+   "ad_tracking_oaid": {
+    "title": "Seguimiento de anuncios (lista por app)",
+    "menu": "Ajustes → Privacidad (y seguridad) → Identificadores y anuncios → Seguimiento de anuncios",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · OPPO-ColorOS.md#Find N5 / RMX3888 / PYB110"
+   },
+   "search_scheme": {
+    "title": "Ajustes del buscador desplegable (esquema propio)",
+    "menu": "Búsqueda → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · OPPO-ColorOS.md#3 / PKT110 / PMX110 / RMX3700",
+    "note": "(acción android.intent.action.VIEW, data gs://search/setting)"
+   },
+   "assistant_infoflow": {
+    "title": "Pantalla minus uno: noticias populares",
+    "menu": "Vistazo → avatar → Ajustes → Noticias populares",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#OPPO 负一屏 (PMX110)",
+    "component": "com.coloros.assistantscreen/com.oplus.assistantscreen.card.infoflow.setting.activity.InfoFlowSettingActivity"
+   },
+   "assistant_settings": {
+    "title": "Ajustes de Vistazo (protegido)",
+    "menu": "Vistazo → avatar → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · OPPO-ColorOS.md#PKH110 / RMX3700 — solo informativo",
+    "component": "com.coloros.assistantscreen/com.heytap.iflow.main.setting.SettingsActivity"
+   },
+   "assistant_settings_new": {
+    "title": "Ajustes de Vistazo (ColorOS 15+)",
+    "menu": "Vistazo → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · OPPO-ColorOS.md#RMX3888"
+   },
+   "app_store_appsettings": {
+    "title": "Tienda de software: ajustes (acción pública)",
+    "menu": "Tienda → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#OPPO 软件商店",
+    "note": "acción oppo.intent.action.APP_SETTINGS con -p com.heytap.market -f 0x10008000"
+   },
+   "app_store_personal": {
+    "title": "Tienda de software: recomendaciones personalizadas",
+    "menu": "Tienda → Ajustes → Privacidad (autorizaciones) → Recomendaciones personalizadas",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · OPPO-ColorOS.md#RMX3888 / PMA110",
+    "component": "com.heytap.market/com.heytap.market.mine.PersonalRecommendActivity"
+   },
+   "browser_appsettings": {
+    "title": "Navegador: ajustes (acción pública)",
+    "menu": "Navegador → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#OPPO 浏览器",
+    "note": "acción oppo.intent.action.APP_SETTINGS con -p com.heytap.browser"
+   },
+   "theme_settings": {
+    "title": "Tienda de temas: ajustes",
+    "menu": "Temas → Yo → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#OPPO 主题商店 / 17.11.18",
+    "note": "acción oppo.intent.action.APP_SETTINGS con -p com.heytap.themestore (ruta alternativa com.oplus.themestore)"
+   },
+   "game_center": {
+    "title": "Centro de juegos: ajustes",
+    "menu": "Juegos → Yo → Ajustes → Ajustes de privacidad → Gestión de recomendaciones",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#OPPO 游戏中心",
+    "note": "acción oppo.intent.action.APP_SETTINGS con -p com.nearme.gamecenter"
+   },
+   "video_deeplink": {
+    "title": "Vídeo: ajustes (enlace directo)",
+    "menu": "Vídeo → Yo → Ajustes → Gestión personalizada",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#OPPO 视频",
+    "note": "yoli://yoli.com/mine_act_lib_yoli/settings (SettingActivity: com.heytap.yoli.mine.setting.SettingActivity)"
+   },
+   "xiaobu_advice": {
+    "title": "Sugerencias de Xiaobu",
+    "menu": "Buscar «小布建议» en Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 词条线索.md (Issue #229; sin verificar)",
+    "component": "com.oplus.pantanal.ums/com.oplus.advice.settings.ui.AdviceSettingActivity"
+   },
+   "metis_apps": {
+    "title": "Sugerencias de apps (por app)",
+    "menu": "Xiaobu → Otros → Sugerencias de apps",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · OPPO-ColorOS.md#PKT110",
+    "component": "com.oplus.metis/com.oplus.metis.v2.ui.settings.SettingActivity"
+   },
+   "launcher_settings": {
+    "title": "Ajustes del escritorio",
+    "menu": "Ajustes → Escritorio, bloqueo y personalización → Ajustes del escritorio",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · OPPO-ColorOS.md#RMX3700",
+    "component": "com.android.launcher/com.android.launcher.settings.LauncherSettingsActivity"
+   }
+  },
+  "vivo": {
+   "system_ads": {
+    "title": "Anuncios y privacidad",
+    "menu": "Ajustes > Seguridad > Más ajustes de seguridad > Anuncios y privacidad",
+    "component": "com.android.settings/.Settings$AdAndPrivacyActivityForOsTwo",
+    "verified": false
+   },
+   "lock_magazine": {
+    "title": "Revista en la pantalla de bloqueo",
+    "menu": "Ajustes > Inicio, bloqueo y fondo > Bloqueo > Revista",
+    "component": "com.vivo.magazine/.ui.MagazineSettings",
+    "verified": false
+   },
+   "search": {
+    "title": "Búsqueda global",
+    "menu": "Ajustes > Gestión del sistema > Búsqueda global",
+    "component": "com.vivo.globalsearch/.view.SearchSettingsActivity",
+    "verified": false
+   },
+   "app_store": {
+    "title": "Ajustes de la tienda de vivo",
+    "menu": "Tienda > Yo > Ajustes",
+    "component": "com.bbk.appstore/.ui.menu.AppstoreSettingsActivity",
+    "verified": false
+   },
+   "weather": {
+    "title": "Ajustes del tiempo",
+    "menu": "Tiempo > Ajustes",
+    "component": "com.vivo.weather/.WeatherSettings",
+    "verified": false
+   },
+   "i_manager": {
+    "title": "i Manager: ajustes",
+    "menu": "i Manager → Ajustes → Acerca de → Ajustes personalizados",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#vivo i管家",
+    "component": "com.iqoo.secure/.MainSettings"
+   },
+   "hiboard_applet": {
+    "title": "Panel izquierdo: ajustes (no exportado)",
+    "menu": "Deslizar desde el centro → engranaje → Más ajustes → Recomendaciones personalizadas",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · vivo-OriginOS.md#OriginOS 7 (solo informativo: exige gesto)",
+    "component": "com.vivo.hiboard/.settings.AppletSettingActivity"
+   },
+   "appstore_user_recommend": {
+    "title": "Tienda: recomendaciones personalizadas",
+    "menu": "Tienda → Ajustes → Acerca de → Recomendaciones personalizadas",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 词条线索.md (Issue #555) / vivo-OriginOS.md#V2324HA",
+    "component": "com.bbk.appstore/com.bbk.appstore.manage.settings.SettingUserRecommendActivity"
+   },
+   "appstore_function": {
+    "title": "Tienda: gestión de servicios",
+    "menu": "Tienda → Ajustes → Acerca de → Gestión de servicios",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · vivo-OriginOS.md#V2324HA (paquete exacto sin confirmar)",
+    "component": "com.bbk.appstore/.manage.settings.FunctionManagerActivity"
+   },
+   "systemui_keyguard": {
+    "title": "Ajustes de pantalla de bloqueo (en systemui)",
+    "menu": "Ajustes → Bloqueo → Ajustes de bloqueo",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · vivo-OriginOS.md#V1986A (Funtouch 13)",
+    "component": "com.android.systemui/com.vivo.keyguard.views.KeyguardSettings"
+   },
+   "browser_settings": {
+    "title": "Navegador: ajustes (no exportado)",
+    "menu": "Navegador → Menú o Yo → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · vivo-OriginOS.md#OriginOS 7 — solo informativo",
+    "component": "com.vivo.browser/...setting.common.activity.SettingActivity"
+   }
+  },
+  "honor": {
+   "ad_tracking": {
+    "title": "Anuncios y privacidad (seguimiento de anuncios)",
+    "menu": "Ajustes > buscar «anuncios» > Anuncios y privacidad",
+    "component": "com.hihonor.id/.oaid.ui.AdvertisingPrivacyActivity",
+    "verified": false
+   },
+   "recommend": {
+    "title": "Servicio de recomendaciones",
+    "menu": "Ajustes > Anuncios y privacidad > Recomendaciones",
+    "component": "com.hihonor.id/.oaid.ui.IntelligentRecommendActivity",
+    "verified": false
+   },
+   "system_manager": {
+    "title": "Gestor del sistema",
+    "menu": "Gestor del sistema > engranaje",
+    "component": "com.hihonor.systemmanager/.mainscreen.SettingActivity",
+    "verified": false
+   },
+   "search_home": {
+    "title": "Buscador desplegable",
+    "menu": "Deslizar abajo → cerrar teclado → Más → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 下拉搜索",
+    "component": "com.hihonor.search/.feature.mainpage.presentation.page.HomeActivity"
+   },
+   "hiboard": {
+    "title": "Panel izquierdo (Honor)",
+    "menu": "Deslizar a la derecha → avatar → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 负一屏",
+    "component": "com.hihonor.hiboard/com.hihonor.intelligent.LauncherActivity"
+   },
+   "folder_topapps": {
+    "title": "Carpeta de apps recomendadas",
+    "menu": "Carpeta → Más recomendaciones → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 桌面文件夹",
+    "component": "com.hihonor.appmarket/.module.topapps.TopAppsSettingActivity"
+   },
+   "folder_popular": {
+    "title": "Carpeta «Populares»",
+    "menu": "Carpeta Populares → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 桌面文件夹",
+    "component": "com.hihonor.appmarket/.popularapps.activity.PopularAppsSettingActivity"
+   },
+   "video_youku": {
+    "title": "Vídeo (Youku Honor): ajustes",
+    "menu": "Vídeo → Ajustes → Otros ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 视频",
+    "component": "com.hihonor.youku.video/com.youku.android.youkusetting.activity.SettingsActivity"
+   },
+   "yoyo": {
+    "title": "Sugerencias YOYO: noticias",
+    "menu": "Ajustes → buscar «noticias»",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 YOYO",
+    "note": "(solo búsqueda de Ajustes: «新闻资讯»)"
+   },
+   "magic_poster": {
+    "title": "Magic Poster (revista de bloqueo)",
+    "menu": "Ajustes → buscar «revista»/«póster»",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 魔法画报",
+    "note": "(solo búsqueda de Ajustes: «杂志» o «画报» → «魔法画报»)"
+   },
+   "appmarket": {
+    "title": "Tienda de apps Honor",
+    "menu": "Tienda → Yo → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 应用市场",
+    "note": "(sin directo; lanzar com.hihonor.appmarket)"
+   },
+   "browser": {
+    "title": "Navegador (Baidu Honor)",
+    "menu": "Más/Yo → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 浏览器",
+    "note": "(sin directo; lanzar com.hihonor.baidu.browser)"
+   },
+   "themes": {
+    "title": "Temas Honor",
+    "menu": "Temas → Yo → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 主题",
+    "note": "(sin directo; lanzar com.hihonor.android.thememanager)"
+   },
+   "music": {
+    "title": "Música (NetEase Honor)",
+    "menu": "Música → Yo → engranaje → Más ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 音乐",
+    "note": "(sin directo; lanzar com.hihonor.cloudmusic)"
+   },
+   "reader": {
+    "title": "Lectura Honor",
+    "menu": "Lectura → Yo → Más ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 入口速查.md#荣耀 阅读",
+    "note": "(sin directo; lanzar com.hihonor.dz.reader)"
+   }
+  },
+  "huawei": {
+   "system_ads": {
+    "title": "Anuncios de Huawei",
+    "menu": "Ajustes > Privacidad > Anuncios y privacidad > Servicio de recomendaciones",
+    "verified": false
+   },
+   "ads_tracking": {
+    "title": "Gestión de seguimiento",
+    "menu": "Ajustes → Privacidad → Gestión de seguimiento → Permitir seguimiento a todas las apps",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 华为-HarmonyOS.md",
+    "note": "(solo menú)"
+   },
+   "quickapp": {
+    "title": "Apps rápidas Huawei",
+    "menu": "—",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 华为-HarmonyOS.md#快应用",
+    "note": "paquete com.huawei.fastapp (suspender solo con permiso)"
+   }
+  },
+  "meizu": {
+   "tracking": {
+    "title": "Control de seguimiento de apps",
+    "menu": "Ajustes > Permisos y privacidad > Control de seguimiento",
+    "verified": false
+   },
+   "global_search": {
+    "title": "Búsqueda global",
+    "menu": "Búsqueda global → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 魅族-Flyme.md",
+    "note": "(solo menú)"
+   },
+   "browser": {
+    "title": "Navegador",
+    "menu": "Navegador → Herramientas → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 魅族-Flyme.md",
+    "note": "(solo menú)"
+   },
+   "app_store": {
+    "title": "Tienda",
+    "menu": "Tienda → Yo → Ajustes → Recomendaciones personalizadas",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 魅族-Flyme.md",
+    "note": "(solo menú)"
+   },
+   "themes": {
+    "title": "Temas",
+    "menu": "Temas → avatar → Ajustes → Recomendaciones personalizadas",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 魅族-Flyme.md",
+    "note": "(solo menú)"
+   },
+   "weather": {
+    "title": "Tiempo",
+    "menu": "Tiempo → Más opciones → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 魅族-Flyme.md",
+    "note": "(solo menú)"
+   },
+   "phone_manager": {
+    "title": "Gestor del móvil",
+    "menu": "Gestor → Ajustes",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 魅族-Flyme.md",
+    "note": "(solo menú)"
+   },
+   "lock_poster": {
+    "title": "Póster de bloqueo",
+    "menu": "Temas → avatar → Póster de bloqueo → Ajustes → Recomendaciones personalizadas",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 魅族-Flyme.md",
+    "note": "(solo menú)"
+   }
+  },
+  "samsung": {
+   "google_ads": {
+    "title": "Anuncios de Google (el interruptor de «no personalizar» va en ON)",
+    "menu": "Ajustes > Google > Anuncios",
+    "same_as": "google_ads",
+    "verified": false
+   },
+   "channels": {
+    "title": "Canales de notificación",
+    "menu": "Ajustes > Notificaciones > Notificaciones de apps > app > Categorías de notificación > grupo > canal (One UI 4: tres niveles; los ID largos salen recortados con «…»)",
+    "verified": false
+   },
+   "galaxy_store": {
+    "title": "Galaxy Store: ajustes",
+    "menu": "Galaxy Store → menú lateral → Ajustes (engranaje) → Permitir uso de datos personales",
+    "verified": false,
+    "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato) · 三星-OneUI.md / 入口速查.md",
+    "note": "(solo menú; paquete com.sec.android.app.samsungapps)"
+   }
+  },
+  "freeme": {
+   "security_app": {
+    "title": "Gestor de seguridad (anuncios personalizados en «Acerca de»)",
+    "menu": "Gestor de seguridad > Ajustes > Acerca de > Anuncios personalizados",
+    "component": "com.freeme.secureguard/com.zhuoyi.security.lite.SC_SettingActivity",
+    "verified": false
+   }
+  },
+  "motorola": {
+   "glance": {
+    "title": "Glance: noticias y anuncios en la pantalla de bloqueo",
+    "menu": "Ajustes > Pantalla de inicio y bloqueo > Pantalla de bloqueo > Glance",
+    "verified": false,
+    "source": "INFORME-MARCAS (I-21) · 9to5google"
+   },
+   "battery": {
+    "title": "Optimización de batería por app",
+    "menu": "Ajustes > Batería > Uso de batería > app > Optimizar / Sin restricciones",
+    "verified": false,
+    "source": "https://dontkillmyapp.com/motorola"
+   }
+  },
+  "transsion": {
+   "battery": {
+    "title": "Ahorro de energía por app (Battery Lab)",
+    "menu": "Ajustes > Battery Lab > Ajustes de ahorro de batería > Gestión de ahorro de energía por app",
+    "verified": false,
+    "source": "https://dontkillmyapp.com/tecno"
+   },
+   "autostart": {
+    "title": "Gestión de autoarranque (Phone Master)",
+    "menu": "Phone Master > Caja de herramientas > Gestión de autoarranque",
+    "verified": false,
+    "source": "https://dontkillmyapp.com/tecno"
+   }
+  },
+  "asus": {
+   "power": {
+    "title": "PowerMaster (Mobile Manager)",
+    "menu": "Mobile Manager > PowerMaster > Ajustes",
+    "verified": false,
+    "source": "INFORME-MARCAS (I-21) · dontkillmyapp.com/asus"
+   }
+  },
+  "ulefone": {
+   "duraspeed": {
+    "title": "DuraSpeed (frena apps en segundo plano; se reactiva solo)",
+    "menu": "Ajustes > DuraSpeed",
+    "verified": false,
+    "source": "https://dontkillmyapp.com/ulefone"
+   }
+  },
+  "blackview": {
+   "autostart": {
+    "title": "Inicio automático de apps (Basic Service)",
+    "menu": "Basic Service > App Manager > App auto start",
+    "verified": false,
+    "source": "https://dontkillmyapp.com/blackview"
+   },
+   "sleep_saving": {
+    "title": "Ahorro inteligente en reposo",
+    "menu": "Basic Service > Ajustes > «Intelligent power saving in sleep mode»",
+    "verified": false,
+    "source": "https://dontkillmyapp.com/blackview"
+   }
+  }
+ },
+ "browsers": {
+  "com.android.chrome": {
+   "name": "Chrome",
+   "menu": "Chrome > ⋮ > Configuración > Configuración de sitios > Notificaciones"
+  },
+  "com.chrome.beta": {
+   "name": "Chrome Beta",
+   "menu": "Chrome > ⋮ > Configuración > Configuración de sitios > Notificaciones"
+  },
+  "com.sec.android.app.sbrowser": {
+   "name": "Samsung Internet",
+   "menu": "Samsung Internet > ≡ > Ajustes > Sitios y descargas > Notificaciones (verificar)"
+  },
+  "org.mozilla.firefox": {
+   "name": "Firefox",
+   "menu": "Firefox > ⋮ > Ajustes > Permisos de sitios > Notificaciones (verificar)"
+  },
+  "com.microsoft.emmx": {
+   "name": "Edge",
+   "menu": "Edge > … > Configuración > Privacidad y seguridad > Permisos del sitio > Notificaciones (verificar)"
+  },
+  "com.brave.browser": {
+   "name": "Brave",
+   "menu": "Brave > ⋮ > Configuración > Configuración de sitios > Notificaciones"
+  },
+  "com.opera.browser": {
+   "name": "Opera",
+   "menu": "Opera > perfil > Ajustes > Notificaciones de sitios (verificar)"
+  },
+  "com.mi.globalbrowser": {
+   "name": "Mi Browser",
+   "menu": "Mi Browser > Perfil > Ajustes > Notificaciones (verificar)"
+  },
+  "com.android.browser": {
+   "name": "Navegador de Xiaomi",
+   "menu": "Navegador > Menú > Ajustes > Notificaciones (verificar)"
+  },
+  "com.heytap.browser": {
+   "name": "Navegador de OPPO/realme",
+   "menu": "Navegador > ☰ > Ajustes > Notificaciones (verificar)"
+  }
+ }
+}

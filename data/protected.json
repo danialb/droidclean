@@ -1,0 +1,2094 @@
+{
+ "version": 1,
+ "generated": "2026-12-18",
+ "note": "Generado por tools/build_protected.py. No editar a mano: editar el script y regenerar.",
+ "exact": {
+  "android": {
+   "reason": "Android framework",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "android.aosp.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.aosp.overlay.telephony": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.ext.services": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.ext.shared": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.frameworkres.overlay.Network": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.miui.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.miui.overlay.telephony": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.overlay.common": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.overlay.common.pong": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.overlay.common.spacewar": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.overlay.target": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.overlay.vrro": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.res.overlay_305": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.res.overlay_310_311": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "android.rro_product": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "asusims.overlay.common": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "cn.nubia.bootanimationinfo": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "cn.nubia.controlcenter": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.agilebits.onepassword": {
+   "reason": "1Password: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "com.agui.providers.pedometer": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.bluetooth.oplus.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.bluetooth.tempow": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.captiveportallogin": {
+   "reason": "Captive portal login",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.carrierconfig": {
+   "reason": "Carrier configuration: APN, VoLTE, MMS",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.carrierconfig.overlay.product": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.carrierdefaultapp": {
+   "reason": "Carrier default app",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.cellbroadcastreceiver": {
+   "reason": "Emergency alerts (cell broadcast)",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.cellbroadcastservice": {
+   "reason": "Emergency alert service",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.certinstaller": {
+   "reason": "Certificate installer",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.connectivity.resources": {
+   "reason": "Connectivity resource overlay",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.connectivity.resources.nt.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.connectivity.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.defcontainer": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.devicelockcontroller": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.dialer": {
+   "reason": "Riesgo de rotura crítica (global)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.android.documentsui": {
+   "reason": "System file picker used by other apps",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.dynsystem": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.emergency": {
+   "reason": "Emergency information and emergency dialer",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.ext.services": {
+   "reason": "Android ext services",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.ext.shared": {
+   "reason": "Android ext shared",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.federatedcompute.services": {
+   "reason": "Módulo del sistema (Android 13+)",
+   "from": "droidclean"
+  },
+  "com.android.frameworkhwext.dark": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.frameworkhwext.honor": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.healthconnect.controller": {
+   "reason": "Health Connect (AOSP)",
+   "from": "INFORME-uad §4.7 (N-UAD-10)"
+  },
+  "com.android.htmlviewer": {
+   "reason": "Bootloop en algunos MIUI 12.5.4+ (aviso de UAD)",
+   "from": "INFORME-uad §4.4 (N-UAD-07)"
+  },
+  "com.android.ims": {
+   "reason": "IMS: VoLTE and Wi-Fi calling",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.incallui": {
+   "reason": "In-call UI",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.inputmethod.latin": {
+   "reason": "Riesgo de rotura crítica (global)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.android.internal.display.cutout.emulation.corner": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.internal.display.cutout.emulation.double": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.internal.display.cutout.emulation.hole": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.internal.display.cutout.emulation.narrow": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.internal.display.cutout.emulation.noCutout": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.internal.display.cutout.emulation.tall": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.internal.display.cutout.emulation.waterfall": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.internal.display.cutout.emulation.wide": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.keychain": {
+   "reason": "Certificate store: banking, VPN, enterprise Wi-Fi",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.launcher3": {
+   "reason": "Riesgo de rotura crítica (global)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.android.localtransport": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.location.fused": {
+   "reason": "Fused location provider",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.mmi": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.mms.service": {
+   "reason": "MMS service",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.modulemetadata": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.mtp": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.networkstack": {
+   "reason": "Network stack: Wi-Fi, mobile data, captive portals",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.networkstack.inprocess": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.networkstack.inprocess.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.networkstack.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.networkstack.overlay.miui": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.networkstack.permissionconfig": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.networkstack.tethering.inprocess": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.nfc": {
+   "reason": "NFC: payments, transit, tags",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.nfc_extras": {
+   "reason": "NFC secure-element extras",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.ondevicepersonalization.services": {
+   "reason": "Módulo del sistema (Android 13+)",
+   "from": "droidclean"
+  },
+  "com.android.overlay.circletosearch": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.packageinstaller": {
+   "reason": "Package installer",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.permissioncontroller": {
+   "reason": "Permission controller",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.phone": {
+   "reason": "Telephony service: calls, mobile data, SIM",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.phone.a_overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.phone.auto_generated_rro_product__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.phone.auto_generated_rro_vendor__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.phone.overlay.common": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.phone.overlay.miui": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.providers.applications": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.providers.downloads": {
+   "reason": "Riesgo de rotura crítica (global)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.android.providers.downloads.ui": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.providers.media": {
+   "reason": "Riesgo de rotura crítica (global)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.android.providers.settings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.providers.settings.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.providers.settings.overlay.common": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.providers.telephony": {
+   "reason": "Riesgo de rotura crítica (global)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.android.providers.telephony.auto_generated_rro_product__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.providers.telephony.overlay.miui": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.providers.tv": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.provision": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.provision.overlay.miui": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.rkpdapp": {
+   "reason": "Claves de atestación remota (RKP): apps bancarias y Play Integrity",
+   "from": "INFORME-uad N-UAD-10"
+  },
+  "com.android.sdksandbox": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.se": {
+   "reason": "Secure Element: eSIM and NFC payments",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.server.NetworkPermissionConfig": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.server.telecom": {
+   "reason": "Telecom: call routing and in-call UI",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.server.telecom.a_overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.server.telecom.auto_generated_rro_product__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.server.telecom.overlay.common": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.server.telecom.overlay.miui": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.settings": {
+   "reason": "Android Settings",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.settings.auto_generated_rro_product__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.settings.auto_generated_rro_vendor__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.settings.intelligence": {
+   "reason": "Riesgo de rotura crítica (global)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.android.settings.overlay.SettingsFuture": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.settings.overlay.common": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.settings.overlay.g1azg": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.settings.overlay.gb17l": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.settings.overlay.gb62z": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.settings.overlay.gx7as": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.settings.overlay.pixel2021": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.shell": {
+   "reason": "ADB shell and system commands",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.statementservice": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.storagemanager": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui": {
+   "reason": "System UI: status bar, notifications, lock screen, navigation",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.systemui.auto_generated_rro_product__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui.auto_generated_rro_vendor__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui.feature_cover": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui.gesture.line.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui.navigation.bar.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui.notch.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui.overlay.pong": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui.overlay.spacewar": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui.res.overlay_305": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.systemui.res.overlay_310_311": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.timezone.updater": {
+   "reason": "Familia de zona horaria: puede causar bootloop (aviso de UAD)",
+   "from": "INFORME-uad §4.4 (N-UAD-07)"
+  },
+  "com.android.tv.settings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.updater": {
+   "reason": "Xiaomi/HyperOS system updater",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.uwb.resources": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.vending": {
+   "reason": "Google Play Store",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.vpndialogs": {
+   "reason": "VPN consent dialog",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.webview": {
+   "reason": "WebView: in-app browsers",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.wifi": {
+   "reason": "Wi-Fi framework",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.wifi.dialog": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.mainline.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.overlay.WifiResDualStaApEnable": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.overlay.WifiResSoftap80211axEnable": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.overlay.common": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.overlay.kalama": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.overlay.oplus": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.overlay.pineapple": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.overlay.target": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.overlay.target.sm8635": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.overlay.taro": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wifi.resources.xiaomi": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.wm.shell": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.android.writeimei": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.asus.powersaver": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.asus.theme.color.asusui": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.asus.theme.color.rog": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.asus.wifi.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.authy.authy": {
+   "reason": "Authy: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "com.azure.authenticator": {
+   "reason": "Microsoft Authenticator: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "com.beemdevelopment.aegis": {
+   "reason": "Aegis: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "com.coloros.bootreg": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.coloros.lockassistant": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.coloros.phonemanager": {
+   "reason": "ColorOS phone manager",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.coloros.pictorial": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.coloros.safecenter": {
+   "reason": "Riesgo de bootloop (bbk_coloros)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.coloros.securitypermission": {
+   "reason": "ColorOS permission center",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.coloros.telephony": {
+   "reason": "ColorOS telephony",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.coloros.weather.service": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.coloros.weather2": {
+   "reason": "Bootloop en algunos ColorOS (aviso de UAD)",
+   "from": "INFORME-uad §4.4 (N-UAD-07)"
+  },
+  "com.coloros.wirelesssettings": {
+   "reason": "Riesgo de rotura crítica (bbk_coloros)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.droidlogic": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.duosecurity.duomobile": {
+   "reason": "Duo Mobile: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "com.evenwell.managedprovisioning": {
+   "reason": "Nokia/HMD: configuración inicial y perfiles de trabajo",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.google.android.apps.authenticator2": {
+   "reason": "Google Authenticator: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "com.google.android.apps.nexuslauncher": {
+   "reason": "Riesgo de rotura crítica (google_pixel)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.google.android.apps.turbo": {
+   "reason": "Riesgo de rotura crítica (google_pixel)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.google.android.as": {
+   "reason": "Riesgo de rotura crítica (google_pixel)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.google.android.captiveportallogin": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.carrier": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.cellbroadcastreceiver": {
+   "reason": "Emergency alerts (cell broadcast)",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.cellbroadcastservice": {
+   "reason": "Emergency alert service",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.configupdater": {
+   "reason": "Security and carrier config updater",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.connectivity.resources": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.connectivity.resources.overlay.oplus": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.devicelockcontroller": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.dialer": {
+   "reason": "Riesgo de rotura crítica (google_pixel)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.google.android.documentsui": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.ext.services": {
+   "reason": "Google ext services",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.ext.shared": {
+   "reason": "Google ext shared",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.federatedcompute": {
+   "reason": "Módulo del sistema (Mainline) de Android 14+",
+   "from": "INFORME-uad §4.7 (N-UAD-10)"
+  },
+  "com.google.android.flipendo.auto_generated_rro_product__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.flipendo.auto_generated_rro_vendor__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.gms": {
+   "reason": "Play Services: push, banking, backups, location, Play Integrity",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.gsf": {
+   "reason": "Google Services Framework: accounts and push",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.healthconnect.controller": {
+   "reason": "Health Connect: datos de salud compartidos entre apps",
+   "from": "INFORME-uad §4.7 (N-UAD-10)"
+  },
+  "com.google.android.ims": {
+   "reason": "IMS: VoLTE, Wi-Fi calling and RCS",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.inputmethod.latin": {
+   "reason": "Riesgo de rotura crítica (global)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.google.android.modulemetadata": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.networkstack": {
+   "reason": "Network stack: Wi-Fi, mobile data, captive portals",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.networkstack.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.networkstack.permissionconfig": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.ondevicepersonalization.services": {
+   "reason": "Módulo del sistema (Mainline) de Android 14+",
+   "from": "INFORME-uad §4.7 (N-UAD-10)"
+  },
+  "com.google.android.overlay.gmsconfig.photos": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.overlay.googleconfig": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.overlay.googlewebview": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.overlay.modules.ext.services": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.overlay.modules.modulemetadata.forframework": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.overlay.pixelconfig2018": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.overlay.pixelconfig2019": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.overlay.pixelconfig2019midyear": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.overlay.pixelconfigcommon": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.packageinstaller": {
+   "reason": "Package installer",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.packageinstaller.a_overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.permissioncontroller": {
+   "reason": "Permission controller",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.permissioncontroller.overlay.nothing": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.pixelsystemservice": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.providers.media.module": {
+   "reason": "Riesgo de rotura crítica (global)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.google.android.rkpdapp": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.sdksandbox": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.settings.intelligence": {
+   "reason": "Riesgo de rotura crítica (google_pixel)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.google.android.storagemanager.auto_generated_rro_product__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.storagemanager.auto_generated_rro_vendor__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.systemui.gxoverlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.verifier": {
+   "reason": "Google package verifier",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.webview": {
+   "reason": "WebView: in-app browsers",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.wifi": {
+   "reason": "Wi-Fi framework",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.wifi.resources": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.wifi.resources.overlay.pineapple": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.android.wifi.resources.pixel": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.google.mainline.telemetry": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.heytap.appplatform": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.hihonor.android.hnaps": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.hihonor.ddmp": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.hihonor.dsdscardmanager": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.hihonor.keychain": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.hihonor.systemmanager": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.hoffnung": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.huawei.android.dsdscardmanager": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.huawei.android.hwaps": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.huawei.android.launcher": {
+   "reason": "Huawei launcher",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.huawei.android.overlay.modules.modulemetadata": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.huawei.contacts": {
+   "reason": "Huawei contacts",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.huawei.dialer": {
+   "reason": "Huawei dialer",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.huawei.dsdscardmanager": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.huawei.hwddmp": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.huawei.ims": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.huawei.mms": {
+   "reason": "Huawei Messages",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.huawei.phone": {
+   "reason": "Huawei telephony",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.huawei.powergenie": {
+   "reason": "Huawei battery management",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.huawei.systemmanager": {
+   "reason": "Huawei system manager: permissions, battery, privacy",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.huawei.webview": {
+   "reason": "WebView de Huawei: las webs dentro de las apps",
+   "from": "droidclean"
+  },
+  "com.insulet.myblue.pdm": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.insulet.myblue.pdmsystem": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.kyocera.ecomode": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.lastpass.lpandroid": {
+   "reason": "LastPass: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "com.lbe.security.miui": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.lenovo.ue.device": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.lge": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.lge.auto_generated_rro_product__": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.lge.lockscreensettings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.lge.networksettings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.lge.provider.lockscreensettings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.lge.wifisettings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.mediatek": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.mediatek.FrameworkResOverlayExt": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.mediatek.frameworkresoverlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.mediatek.ims": {
+   "reason": "MediaTek: llamadas VoLTE y Wi-Fi",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.mediatek.ims.pco": {
+   "reason": "MediaTek: llamadas VoLTE (operador)",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.mediatek.mt6853.gamedriver": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.mediatek.mt6879.gamedriver": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.mediatek.mt6886.gamedriver": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.mediatek.mt6983.gamedriver": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.mediatek.nlpservice": {
+   "reason": "MediaTek: ubicación por red",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.mediatek.systemuiwmshellresoverlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.mediatek.thermalmanager": {
+   "reason": "MediaTek: control de temperatura",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.meizu.net.nativelockscreen": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.mi.android.globallauncher": {
+   "reason": "Riesgo de rotura crítica (xiaomi_hyperos)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.miui.core": {
+   "reason": "MIUI/HyperOS core: removing it causes errors",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.miui.global.packageinstaller": {
+   "reason": "Instalador de apps de Xiaomi: sin él no se instala nada",
+   "from": "droidclean"
+  },
+  "com.miui.guardprovider": {
+   "reason": "Riesgo de rotura crítica (xiaomi_hyperos)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.miui.home": {
+   "reason": "MIUI/HyperOS launcher",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.miui.packageinstaller": {
+   "reason": "Instalador de apps de Xiaomi: en la ROM china, sin él el móvil no arranca (aviso de UAD)",
+   "from": "UAD (solo el hecho)"
+  },
+  "com.miui.permcenter": {
+   "reason": "MIUI/HyperOS permission center",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.miui.permissioncontroller.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.miui.powerkeeper": {
+   "reason": "MIUI/HyperOS battery management",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.miui.rom": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.miui.securityadd": {
+   "reason": "Riesgo de rotura crítica (xiaomi_hyperos)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.miui.securitycenter": {
+   "reason": "MIUI/HyperOS Security app: permissions, battery, privacy",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.miui.securitycore": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.miui.settings.rro.device.config.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.miui.settings.rro.device.systemui.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.miui.system": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.miui.systemui.carriers.overlay": {
+   "reason": "Riesgo de rotura crítica (xiaomi_hyperos)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.miui.telephony": {
+   "reason": "MIUI/HyperOS telephony",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.motorola.android.connectivity.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.motorola.android.overlay.common": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.motorola.android.overlay.deviceconfig.manaus": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.motorola.android.overlay.wfd": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.motorola.android.providers.settings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.motorola.audiofx": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.motorola.ccc.ota": {
+   "reason": "Motorola system update client",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.motorola.launcher3": {
+   "reason": "Pantalla de inicio de Motorola",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.motorola.msimsettings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.motorola.paks": {
+   "reason": "Motorola: paquete del sistema (UAD Expert)",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.motorola.timezonedata": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.nothing.systemuitool": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.onyx.android.ksync": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.onyx.igetshop": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.onyx.kreader": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.oplus.appdetail": {
+   "reason": "OPPO/OnePlus/realme: suspenderlo bloquea instalar cualquier app",
+   "from": "android-ad-cleaner tool/run.py NEVER"
+  },
+  "com.oplus.appplatform": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.oplus.athena": {
+   "reason": "Riesgo de rotura crítica (bbk_coloros)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.oplus.battery": {
+   "reason": "Oppo/OnePlus battery management",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.oplus.cota": {
+   "reason": "Oppo/OnePlus/Realme OTA update client",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.oplus.exsystemservice": {
+   "reason": "Oppo/Realme system service: removing it can stop the phone from starting",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.oplus.notificationmanager": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.oplus.safecenter": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.oplus.securitypermission": {
+   "reason": "Riesgo de rotura crítica (bbk_coloros)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.oplus.telephony": {
+   "reason": "Oppo/OnePlus telephony",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.oplus.wirelesssettings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.oppo.freefallingmonitor": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.oppo.launcher": {
+   "reason": "Riesgo de rotura crítica (bbk_coloros)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.qti.primarycardcontroller": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.carrierconfigure": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.extsettings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.gpudrivers.kalama.api33": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.gpudrivers.kona.api30": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.gpudrivers.lahaina.api30": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.gpudrivers.lito.api30": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.gpudrivers.pineapple.api34": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.gpudrivers.sm6150.api30": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.gpudrivers.taro.api31": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.qms.service.trustzoneaccess": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.qs": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.server.wigig.tethering.rro": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.telephonyservice": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.qualcomm.qti.tetherservice": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.accessibility": {
+   "reason": "Bootloop si hay código de bloqueo puesto (aviso de UAD)",
+   "from": "INFORME-uad §4.4 (N-UAD-07)"
+  },
+  "com.samsung.android.ConnectivityOverlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.ConnectivityUxOverlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.MtpApplication": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.SettingsReceiver": {
+   "reason": "Riesgo de rotura crítica (samsung_oneui)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.samsung.android.app.settings": {
+   "reason": "Samsung Settings",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.app.soundpicker": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.app.telephonyui": {
+   "reason": "Samsung telephony UI",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.applock": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.authfw": {
+   "reason": "Samsung authentication framework",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.biometrics.service": {
+   "reason": "Riesgo de rotura crítica (samsung_oneui)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.samsung.android.clipboarduiservice": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.communicationservice": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.dialer": {
+   "reason": "Samsung dialer",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.ese": {
+   "reason": "Samsung embedded secure element: removing it can stop the phone from starting",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.honeyboard": {
+   "reason": "Riesgo de rotura crítica (samsung_oneui)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.samsung.android.incallui": {
+   "reason": "Samsung in-call UI",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.kgclient": {
+   "reason": "Samsung Knox Guard client",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.knox.containercore": {
+   "reason": "Riesgo de bootloop (samsung_oneui)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.samsung.android.messaging": {
+   "reason": "Samsung Messages",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.mtp": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.networkstack": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.packageinstaller": {
+   "reason": "Instalador de apps de Samsung: sin él no se instala nada",
+   "from": "UAD (solo el hecho)"
+  },
+  "com.samsung.android.provider.stickerprovider": {
+   "reason": "Sin ella se cierra la cámara de Samsung (aviso de UAD)",
+   "from": "UAD (solo el hecho)"
+  },
+  "com.samsung.android.samsungpass": {
+   "reason": "Samsung Pass: autofill and passwords",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.settingshelper": {
+   "reason": "Samsung settings helper: removing it can stop the phone from starting",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.sm.policy": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.spay": {
+   "reason": "Samsung Wallet/Pay",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.storage.watchstoragemanager": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.thermal": {
+   "reason": "Samsung thermal management",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.timezone.autoupdate_O": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.timezone.data.P": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.timezone.data.updater": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.timezone.data_Q": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.timezone.data_R": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.wifi.decrease.scan.interval.resources": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.wifi.h2e.resources": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.wifi.increase.scan.interval.resources": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.wifi.resources": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.wifi.resources.qc": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.wifi.resources.wifilock": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.wifi.resources.wpa2": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.wifi.softap.resources": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.android.wifi.wapi.resources": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.gamedriver.sm8550": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.knox.keychain": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.networkui": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.ucs.agent.boot": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.vklayer.sm8250": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.samsung.vklayer.sm8350": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.sar.main": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.scorpio.securitycom": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.sec.android.app.SecSetupWizard": {
+   "reason": "Riesgo de rotura crítica (samsung_oneui)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.sec.android.app.launcher": {
+   "reason": "Riesgo de rotura crítica (samsung_oneui)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.sec.android.app.simsettingmgr": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.sonyericsson.android.bootinfo": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.sonyericsson.mtp": {
+   "reason": "Sony: transferir ficheros por USB (MTP)",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.sonyericsson.mtp.extension.factoryreset": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.sonyericsson.mtp.extension.update": {
+   "reason": "Sony: transferir ficheros por USB (MTP)",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.sonyericsson.settings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.sonyericsson.settings.res.overlay_310_311": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.sonyericsson.suquashi.soundpicker": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.sonymobile.cameracommon": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.sonymobile.devicesecurity.service": {
+   "reason": "Sony: seguridad del dispositivo",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.sonymobile.swiqisystemservice": {
+   "reason": "Sony: servicio del sistema (UAD Expert)",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.sprd.powersavemodelauncher": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.sprd.providers.photos": {
+   "reason": "Unisoc: proveedor de fotos del sistema (solo informar, no tocar)",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  "com.t2m.euiccoverlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.tct.iris": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.touchtype.swiftkey": {
+   "reason": "Riesgo de rotura crítica (global)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.transsion.hilauncher": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.vivo.android.connectivity.common.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.vivo.android.connectivity.mainline.common.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.vivo.android.connectivity.mainline.manufacturer.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.vivo.android.connectivity.manufacturer.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.vivo.android.wifi.common.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.vivo.android.wifi.mainline.common.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.vivo.android.wifi.mainline.manufacturer.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.vivo.android.wifi.manufacturer.resources.overlay": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.wssyncmldm": {
+   "reason": "Samsung firmware update client",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.x8bit.bitwarden": {
+   "reason": "Bitwarden: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "com.xiaomi.account": {
+   "reason": "Riesgo de rotura crítica (xiaomi_hyperos)",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  "com.xiaomi.finddevice": {
+   "reason": "Xiaomi Find Device: removing it while signed in to a Mi account can bootloop",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.xiaomi.location.fused": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.xiaomi.micloud.sdk": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.xiaomi.misettings": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater",
+   "from": "UAD resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.xiaomi.push": {
+   "reason": "Xiaomi push service",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.xiaomi.xmsf": {
+   "reason": "Xiaomi push service",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.yubico.yubioath": {
+   "reason": "Yubico Authenticator: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "com.zte.linkspeedup": {
+   "reason": "ZTE link speed-up: removing it can break things",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.zte.powersavemode": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "com.zui.android.overlay.product": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "jp.co.omronsoft.iwnnime.ml": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "keepass2android.keepass2android": {
+   "reason": "Keepass2Android: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "lineageos.platform": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "me.phh.treble.app": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  },
+  "org.fedorahosted.freeotp": {
+   "reason": "FreeOTP: códigos de doble factor o contraseñas; sin ella/él la persona puede quedarse fuera de sus cuentas",
+   "from": "cleanyourandroid AGENTS.md (N-CYA-07)"
+  },
+  "vendor.qti.hardware.cacert.server": {
+   "reason": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG",
+   "from": "UAD-NG resources/assets/uad_lists.json (solo el nivel, GPL-3.0)"
+  }
+ },
+ "prefixes": {
+  "com.android.bluetooth": {
+   "reason": "Bluetooth stack: earbuds, car, wearables",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.carrierconfig.": {
+   "reason": "Carrier configuration module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.cellbroadcast": {
+   "reason": "Emergency alerts (cell broadcast)",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.connectivity.": {
+   "reason": "Connectivity module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.documentsui.": {
+   "reason": "System file picker module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.emergency.": {
+   "reason": "Emergency module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.ext.services.": {
+   "reason": "Android ext services module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.ext.shared.": {
+   "reason": "Android ext shared module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.ims.": {
+   "reason": "IMS: VoLTE and Wi-Fi calling",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.internal.": {
+   "reason": "Android internal services",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.networkstack.": {
+   "reason": "Network stack module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.nfc.": {
+   "reason": "NFC module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.overlay.": {
+   "reason": "System overlays: removing it can break the phone",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.packageinstaller.": {
+   "reason": "Package installer module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.permissioncontroller.": {
+   "reason": "Permission controller module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.phone.": {
+   "reason": "Telephony module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.providers.": {
+   "reason": "Android content providers: telephony, contacts, media, settings, downloads",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.se.": {
+   "reason": "Secure Element module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.server.": {
+   "reason": "Android system services",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.settings.": {
+   "reason": "Android Settings module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.systemui.": {
+   "reason": "System UI module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.uwb": {
+   "reason": "UWB stack and its resources: removing it can stop the phone from starting",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.vending.": {
+   "reason": "Google Play Store module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.webview.": {
+   "reason": "WebView module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.android.wifi.": {
+   "reason": "Wi-Fi module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.coloros.securitypermission.": {
+   "reason": "ColorOS permission center",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.cellbroadcast": {
+   "reason": "Emergency alerts (cell broadcast)",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.ext.services.": {
+   "reason": "Google ext services module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.ext.shared.": {
+   "reason": "Google ext shared module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.gms.": {
+   "reason": "Play Services module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.gsf.": {
+   "reason": "Google Services Framework module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.ims.": {
+   "reason": "IMS module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.networkstack.": {
+   "reason": "Network stack module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.overlay.modules": {
+   "reason": "Module overlays: system UI and settings",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.packageinstaller.": {
+   "reason": "Package installer module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.permissioncontroller.": {
+   "reason": "Permission controller module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.webview.": {
+   "reason": "WebView module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.google.android.wifi.": {
+   "reason": "Wi-Fi module",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.huawei.hwid": {
+   "reason": "Huawei ID: accounts and device services",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.huawei.systemmanager.": {
+   "reason": "Huawei system manager",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.oplus.battery.": {
+   "reason": "Oppo/OnePlus battery management",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.knox": {
+   "reason": "Samsung Knox: security, work profile, payments",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.samsungpass": {
+   "reason": "Samsung Pass",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.spay": {
+   "reason": "Samsung Wallet/Pay",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  },
+  "com.samsung.android.timezone": {
+   "reason": "Samsung time zone data: removing it can stop the phone from starting",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  }
+ },
+ "suffixes": {
+  ".resources": {
+   "reason": "Resource/overlay package: removing it can break boot or system UI",
+   "from": "cleanyourphone tools/protected.py (MIT)"
+  }
+ },
+ "patterns": [
+  {
+   "glob": "com.google.android.gms.*",
+   "reason": "Familia de paquetes con riesgo de rotura crítica",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  {
+   "glob": "com.google.android.gsf*",
+   "reason": "Familia de paquetes con riesgo de rotura crítica",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  {
+   "glob": "com.android.*.overlay",
+   "reason": "Familia de paquetes con riesgo de rotura crítica",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  {
+   "glob": "com.miui.*.overlay",
+   "reason": "Familia de paquetes con riesgo de rotura crítica",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  {
+   "glob": "com.samsung.android.knox.*",
+   "reason": "Familia de paquetes con riesgo de bootloop",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  {
+   "glob": "android.*",
+   "reason": "Familia de paquetes con riesgo de bootloop",
+   "from": "cleanyourdroid safety/bootloop_blacklist.json"
+  },
+  {
+   "glob": "com.google.android.trichromelibrary*",
+   "reason": "Librería compartida de Chrome y WebView (Trichrome): sin ella fallan las webs dentro de las apps",
+   "from": "INFORME-android-adb-debloat (2.ª pasada)"
+  },
+  {
+   "glob": "*auto_generated_rro*",
+   "reason": "Overlay RRO autogenerado del sistema",
+   "from": "INFORME-cleanyourdroid N-CYD-14 (2.ª pasada)"
+  },
+  {
+   "glob": "com.android.internal.*",
+   "reason": "Componente interno de Android",
+   "from": "INFORME-cleanyourdroid N-CYD-14 (2.ª pasada)"
+  },
+  {
+   "glob": "com.google.android.overlay.*",
+   "reason": "Overlay de Google para el sistema",
+   "from": "INFORME-cleanyourdroid N-CYD-14 (2.ª pasada)"
+  },
+  {
+   "glob": "com.evenwell.*overlay*",
+   "reason": "Tema/overlay del sistema o pantalla de inicio de gama baja: pantalla rota o sin inicio",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  {
+   "glob": "com.tct.*overlay*",
+   "reason": "Tema/overlay del sistema o pantalla de inicio de gama baja: pantalla rota o sin inicio",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  {
+   "glob": "com.tcl.*overlay*",
+   "reason": "Tema/overlay del sistema o pantalla de inicio de gama baja: pantalla rota o sin inicio",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  {
+   "glob": "com.android.launcher3*",
+   "reason": "Tema/overlay del sistema o pantalla de inicio de gama baja: pantalla rota o sin inicio",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  {
+   "glob": "*PriLauncher*",
+   "reason": "Tema/overlay del sistema o pantalla de inicio de gama baja: pantalla rota o sin inicio",
+   "from": "INFORME-MARCAS (I-21)"
+  },
+  {
+   "glob": "com.android.chrome",
+   "reason": "Chrome puede ser parte del WebView: comprobar dumpsys webviewupdate antes (F-2.11)",
+   "from": "android-adb-debloat SKILL.md"
+  }
+ ],
+ "keywords": {
+  "bank": "posible app bancaria",
+  "banco": "posible app bancaria",
+  "pay": "posible app de pagos",
+  "wallet": "posible cartera / pagos",
+  "upi": "pagos UPI",
+  "finance": "posible app financiera"
+ },
+ "financial_prefixes": [
+  "com.bbva.",
+  "es.bancosantander.",
+  "com.santander.",
+  "es.lacaixa.",
+  "es.caixabank.",
+  "com.imaginbank.",
+  "es.openbank.",
+  "es.ing.",
+  "com.ingdirect.",
+  "com.bankinter.",
+  "es.bankinter.",
+  "es.ibercaja.",
+  "es.unicaja.",
+  "com.unicaja.",
+  "com.abanca.",
+  "es.evobanco.",
+  "com.kutxabank.",
+  "es.cajamar.",
+  "net.inverline.bancosabadell",
+  "com.bancsabadell.",
+  "es.cajarural.",
+  "com.ruralvia.",
+  "es.bancamarch.",
+  "com.revolut.",
+  "de.number26.",
+  "com.n26.",
+  "com.paypal.",
+  "com.wise.",
+  "com.transferwise.",
+  "com.google.android.apps.walletnfcrel",
+  "com.samsung.android.spay",
+  "com.samsung.android.samsungpay",
+  "com.bizum.",
+  "es.bizum.",
+  "com.myinvestor.",
+  "com.trade_republic.",
+  "com.binance.",
+  "com.coinbase."
+ ],
+ "exceptions": [
+  {
+   "glob": "android.autoinstalls.config.*",
+   "reason": "Instalador oculto de apps del fabricante (reinstala bloatware); no es parte de Android",
+   "from": "INFORME-uad N-UAD-09"
+  },
+  {
+   "glob": "android.romstats",
+   "reason": "Estadísticas de la ROM (telemetría)",
+   "from": "INFORME-uad N-UAD-09"
+  },
+  {
+   "glob": "com.samsung.android.knox.analytics.uploader",
+   "reason": "Telemetría de Knox; no es la seguridad de Knox",
+   "from": "INFORME-uad N-UAD-09"
+  }
+ ]
+}

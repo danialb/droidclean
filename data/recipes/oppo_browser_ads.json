@@ -1,0 +1,57 @@
+{
+ "id": "oppo_browser_ads",
+ "title": "Apagar anuncios del navegador de OPPO",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · OPPO-ColorOS.md#5. 浏览器 / Find X9 Pro / Find N6",
+ "families": [
+  "oppo"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "browser"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "隐私",
+    "Privacidad"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "隐私",
+    "Privacidad"
+   ]
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "广告管理",
+    "Gestión de anuncios"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "开屏广告",
+     "Anuncio de arranque"
+    ],
+    [
+     "资讯列表广告",
+     "Anuncios en la lista de noticias"
+    ]
+   ]
+  },
+  {
+   "op": "back"
+  }
+ ],
+ "after": "«摇一摇广告» se pone en gris al apagar los dos y no se pulsa. En Find X10/OnePlus 15T la página «广告管理» puede no existir (BrowserPreferencesPage): si falta, no se toca nada."
+}

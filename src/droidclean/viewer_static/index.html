@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>droidclean · visor en vivo</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">◆</span> droidclean <span class="sub">visor en vivo</span></div>
+  <div class="status"><span id="live" class="dot off"></span><span id="live-text">conectando…</span></div>
+  <div id="device" class="device">Sin móvil todavía</div>
+  <div class="chips">
+    <span class="chip" title="Llamadas a herramientas MCP">MCP <b id="c-tools">0</b></span>
+    <span class="chip warn" title="Herramientas que cambian algo (W) o mueven la pantalla (W-ui)">cambios <b id="c-writes">0</b></span>
+    <span class="chip" title="Comandos adb enviados">adb <b id="c-adb">0</b></span>
+    <span class="chip warn" title="Comandos adb que escriben en el móvil">escrituras <b id="c-adbw">0</b></span>
+    <span class="chip bad" title="Errores o rechazos">errores <b id="c-err">0</b></span>
+  </div>
+  <div class="controls">
+    <input id="filter" type="search" placeholder="Filtrar (herramienta, paquete, comando…)" aria-label="Filtrar">
+    <label><input id="only-writes" type="checkbox"> solo cambios</label>
+    <button id="pause" type="button">Pausar</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="panel phone-panel" aria-labelledby="h-phone">
+    <h2 id="h-phone">Pantalla del móvil</h2>
+    <div class="fg" id="fg">—</div>
+    <div class="phone"><svg id="screen" viewBox="0 0 720 1600" role="img" aria-label="Pantalla reconstruida"></svg></div>
+    <div class="legend"><span class="sw on"></span> interruptor ON <span class="sw"></span> OFF <span class="btn"></span> botón <span class="pw"></span> contraseña (oculta)</div>
+    <details class="shot"><summary>Última captura real</summary><img id="shot" alt="Última captura de pantalla"><p id="shot-none" class="muted">Aún no hay capturas.</p></details>
+    <div id="screen-summary" class="summary"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-act">
+    <h2 id="h-act">Actividad de Claude (herramientas MCP)</h2>
+    <ol id="timeline" class="timeline"></ol>
+  </section>
+
+  <section class="panel term-panel" aria-labelledby="h-adb">
+    <h2 id="h-adb">Comandos adb <span class="muted small">L = lee · E = escribe · L* = fichero temporal propio</span></h2>
+    <div id="term" class="term" role="log" aria-live="polite"></div>
+  </section>
+
+  <section class="panel wide" aria-labelledby="h-tabs">
+    <h2 id="h-tabs" class="tabs" role="tablist">
+      <button role="tab" data-tab="findings" class="active">Hallazgos</button>
+      <button role="tab" data-tab="plan">Plan en curso</button>
+      <button role="tab" data-tab="journal">Journal (deshacer)</button>
+      <button role="tab" data-tab="bisect">Bisect, trampas y copias</button>
+      <button role="tab" data-tab="tools">Por herramienta</button>
+    </h2>
+    <div id="tab-findings" class="tab active"><div id="findings" class="cards"><p class="muted">Cuando Claude escanee el móvil, aquí salen los resultados.</p></div></div>
+    <div id="tab-plan" class="tab"><div id="plan"><p class="muted">Sin plan todavía.</p></div></div>
+    <div id="tab-journal" class="tab"><div id="journal"><p class="muted">Sin cambios apuntados.</p></div></div>
+    <div id="tab-bisect" class="tab"><div id="bisect" class="cards"></div></div>
+    <div id="tab-tools" class="tab"><div id="tools" class="cards"></div></div>
+  </section>
+</main>
+<footer class="foot">Solo en este PC (127.0.0.1) · nada sale a Internet · los datos ya llegan redactados (sin secretos, sin seriales completos, sin textos de notificaciones).</footer>
+</body>
+</html>

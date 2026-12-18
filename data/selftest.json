@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "note": "Candidatos inocuos para el autotest de ida y vuelta del restore (F-4.6, N-AAD-02, I-17). Se usa el primero que esté instalado, sea de sistema, esté activo y no esté protegido. Se desactiva y se reactiva al momento. Presencia por versión y marca SIN VERIFICAR en emulador 31-37 (I-17): por eso hay varios y se elige en el móvil.",
+  "candidates": [
+    {"package": "com.android.egg", "what": {"es": "Huevo de Pascua de Android (el juego oculto de «Versión de Android»).", "en": "Android Easter Egg."}, "seen_in": "AOSP / Pixel; Samsung y Xiaomi: verificar"},
+    {"package": "com.android.dreams.basic", "what": {"es": "Salvapantallas básico (colores).", "en": "Basic screensaver."}, "seen_in": "AOSP / Pixel; verificar resto"},
+    {"package": "com.android.wallpaper.livepicker", "what": {"es": "Selector de fondos animados.", "en": "Live wallpaper picker."}, "seen_in": "AOSP y la mayoría de marcas; verificar"},
+    {"package": "com.android.bips", "what": {"es": "Servicio de impresión por Wi-Fi.", "en": "Default print service."}, "seen_in": "AOSP / Pixel / Samsung; verificar"}
+  ]
+}

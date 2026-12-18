@@ -1,0 +1,82 @@
+[
+ {
+  "package": "com.google.android.apps.turbo",
+  "from": "cleanyourphone catalog/packages.json (MIT)",
+  "protected_because": "Riesgo de rotura crítica (google_pixel)"
+ },
+ {
+  "package": "com.google.android.apps.walletnfcrel",
+  "from": "cleanyourphone catalog/packages.json (MIT)",
+  "protected_because": "App bancaria o de pagos: nunca se toca"
+ },
+ {
+  "package": "com.android.chrome",
+  "from": "cleanyourphone catalog/packages.json (MIT)",
+  "protected_because": "Chrome puede ser parte del WebView: comprobar dumpsys webviewupdate antes (F-2.11)"
+ },
+ {
+  "package": "com.xiaomi.misettings",
+  "from": "cleanyourphone catalog/packages.json (MIT)",
+  "protected_because": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater"
+ },
+ {
+  "package": "com.miui.rom",
+  "from": "cleanyourphone catalog/packages.json (MIT)",
+  "protected_because": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater"
+ },
+ {
+  "package": "com.android.storagemanager",
+  "from": "cleanyourphone catalog/packages.json (MIT)",
+  "protected_because": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater"
+ },
+ {
+  "package": "com.coloros.bootreg",
+  "from": "cleanyourphone catalog/packages.json (MIT)",
+  "protected_because": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG"
+ },
+ {
+  "package": "com.oplus.appplatform",
+  "from": "cleanyourphone catalog/packages.json (MIT)",
+  "protected_because": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG"
+ },
+ {
+  "package": "com.coloros.weather2",
+  "from": "cleanyourphone catalog/packages.json (MIT)",
+  "protected_because": "Bootloop en algunos ColorOS (aviso de UAD)"
+ },
+ {
+  "package": "com.mipay.wallet",
+  "from": "NoBS-Android rules/xiaomi_hyperos.json#tier1_bloat_marketing (MIT)",
+  "protected_because": "posible app de pagos"
+ },
+ {
+  "package": "com.android.systemui",
+  "from": "android-ad-cleaner tool/run.py NEVER (sin licencia: solo el dato)",
+  "protected_because": "System UI: status bar, notifications, lock screen, navigation"
+ },
+ {
+  "package": "com.oplus.appdetail",
+  "from": "android-ad-cleaner tool/run.py NEVER (sin licencia: solo el dato)",
+  "protected_because": "OPPO/OnePlus/realme: suspenderlo bloquea instalar cualquier app"
+ },
+ {
+  "package": "com.xiaomi.payment",
+  "from": "cleanyourdroid safety/known_bloatware.json#oem_bloat (sin licencia: solo el dato)",
+  "protected_because": "posible app de pagos"
+ },
+ {
+  "package": "com.mipay.wallet.in",
+  "from": "cleanyourdroid safety/known_bloatware.json#oem_bloat (sin licencia: solo el dato)",
+  "protected_because": "posible app de pagos"
+ },
+ {
+  "package": "com.android.chrome",
+  "from": "cleanyourdroid safety/known_bloatware.json#google_pixel (sin licencia: solo el dato)",
+  "protected_because": "Chrome puede ser parte del WebView: comprobar dumpsys webviewupdate antes (F-2.11)"
+ },
+ {
+  "package": "com.lenovo.ue.device",
+  "from": "INFORME-MARCAS (I-21): UAD (dato)",
+  "protected_because": "Marcado «Unsafe» (no quitar) en la lista de Universal Android Debloater NG"
+ }
+]

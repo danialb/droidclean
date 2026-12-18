@@ -1,0 +1,37 @@
+{
+ "id": "honor_system_manager_recommendation",
+ "title": "Apagar la recomendación de apps del Gestor del sistema de Honor",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · 荣耀-MagicOS.md#10. 系统管家",
+ "families": [
+  "honor"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "system_manager"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "应用推荐",
+    "Recomendación de apps"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "应用推荐",
+     "Recomendación de apps",
+     "App recommendations"
+    ]
+   ]
+  }
+ ],
+ "after": "Conservar limpieza, antivirus y bloqueo de Servicios ampliados."
+}

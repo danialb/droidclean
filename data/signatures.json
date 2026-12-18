@@ -1,0 +1,798 @@
+{
+ "version": 1,
+ "note": "Base local de firmas auténticas (S-45, I-19). Huella SHA-256 del certificado que firma cada app, publicada por su propio fabricante en su web (Digital Asset Links). Generado por tools/build_signatures.py; también admite entradas a mano con `source` y `date`. NO se inventan huellas. Nada se descarga durante una revisión.",
+ "entries": [
+  {
+   "package": "com.airbnb.android",
+   "cert_sha256": "437B7C9A946C3CE9F249A4308614F542C14D7C7A3BC97789984E0247CD2301FB",
+   "source": "https://www.airbnb.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.alibaba.aliexpresshd",
+   "cert_sha256": "4FC3B267393EA2351C4716B37E6910517F197EB479BC43D9C9A5A46D49DD700E",
+   "source": "https://www.aliexpress.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.alibaba.aliexpresshd",
+   "cert_sha256": "86621AA649E3682D5C0496E50DC96E11FBA6107B3A1B034FEFEBAF4492AE4CC2",
+   "source": "https://www.aliexpress.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.amazon.avod.thirdpartyclient",
+   "cert_sha256": "2F19ADEB284EB36F7F07786152B9A1D14B21653203AD0B04EBBF9C73AB6D7625",
+   "source": "https://www.primevideo.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.amazon.mShop.android.shopping",
+   "cert_sha256": "2F19ADEB284EB36F7F07786152B9A1D14B21653203AD0B04EBBF9C73AB6D7625",
+   "source": "https://www.amazon.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.amazon.mShop.android.shopping",
+   "cert_sha256": "7CAC391937981B6134BDCE1FD9834C253181F5ABF91DED6078210D0F91ACE360",
+   "source": "https://www.amazon.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.azure.authenticator",
+   "cert_sha256": "E29B42316451E2EC922E6296CD1C0766784CA2C083720D8FE0225291F53CEFB0",
+   "source": "https://login.microsoftonline.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.azure.authenticator",
+   "cert_sha256": "EEBD0F16E629AF8B8381BFEDFDD649605FE90F763F5CB7BA473EB9EEF94D9AF1",
+   "source": "https://login.microsoftonline.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.bankinter.launcher",
+   "cert_sha256": "67EED53275E96D8D8FD90E3A232E0370DFB469944B6BC1FCA417F5EBCAB08320",
+   "source": "https://www.bankinter.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.bbva.bbvacontigo",
+   "cert_sha256": "1D55A16E0225EEC1DE45C2036D6074B63F04B345D37DB6A8D0AC68A155D12B0A",
+   "source": "https://www.bbva.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.booking",
+   "cert_sha256": "6AC8C8A9E6F36E14E52A0A0515A36B7066E720A1B0C8A1B059E0781750A87199",
+   "source": "https://www.booking.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.cabify.rider",
+   "cert_sha256": "8B9C0A358F7AA72ADB48B140BDAB7D6CF2E511AB7785EDBBD613FF397C1A557F",
+   "source": "https://cabify.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.discord",
+   "cert_sha256": "3C39D23CF9367849A5C699395647FE0E5BFEA5A1F1F40D8C717DDC70F8BFA113",
+   "source": "https://discord.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.discord",
+   "cert_sha256": "9903CAADD39CB40B6A3ECB33C42CB885651DC4A8EAAE27CC66569DE86BDDFC62",
+   "source": "https://discord.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.disney.disneyplus",
+   "cert_sha256": "71DCD386D750C24A0E64C1B7F743B5BC799003D068ECB175F30C97C384E3CC2F",
+   "source": "https://www.disneyplus.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.disney.disneyplus",
+   "cert_sha256": "B4D251E979EA974D8F070FEB5AB69FC4C2873F4E8ADD421FF63AD5F2789D63D4",
+   "source": "https://www.disneyplus.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.disney.disneyplus",
+   "cert_sha256": "FFA843F65C7590B5D6D14F6A324130FAAE4F51437F56F4A9691E2E6FD6A0B951",
+   "source": "https://www.disneyplus.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.dropbox.android",
+   "cert_sha256": "3467B909BE2A577043BB77406388320DF882276C937D09689C4D894193984C01",
+   "source": "https://www.dropbox.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.dropbox.android",
+   "cert_sha256": "411ED676C21D988419EB5E5FBF49D828195BB9B24319D06788B89DB8CD3A54A4",
+   "source": "https://www.dropbox.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.dropbox.android",
+   "cert_sha256": "66687EF69A75A274626399FDF5FF0AB28C40BD110A8B00472A8440C1052E982A",
+   "source": "https://www.dropbox.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.duolingo",
+   "cert_sha256": "1233FF6DE4C70EF4D7DEAE54AF15B167FC7CFD2539517BD2175870F3CB771731",
+   "source": "https://www.duolingo.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.duolingo",
+   "cert_sha256": "6A92B68A883A85D159E33575F471000DFB27ECDA45C1A772942859E1DDBD0C71",
+   "source": "https://www.duolingo.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.ebay.mobile",
+   "cert_sha256": "85B4015497154DFA89DE308771A9FC61A64B19AF1A3FB03256E8CC3A795567E5",
+   "source": "https://www.ebay.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.ebay.mobile",
+   "cert_sha256": "9B3F9BA02FADD4EC0B48E0128A95279396BF5801DF076D09D94FE3D89DECD669",
+   "source": "https://www.ebay.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.einnovation.temu",
+   "cert_sha256": "8ADEFECE3749DCF23C3CEB3A8BBBC9A1D88091B676300588911BB58B85970BAF",
+   "source": "https://www.temu.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.elcorteingles.app",
+   "cert_sha256": "8A0AC933889FF3C5D5754706E2C1B3E58FDC766CCD310F6A06AC225EA9362705",
+   "source": "https://www.elcorteingles.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.facebook.katana",
+   "cert_sha256": "129DC53480E2BF1B55CF6EEC205FE0F59D2B9F81E7EE4FB67CECBBEE25A0B080",
+   "source": "https://m.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.facebook.katana",
+   "cert_sha256": "911D604446084CA7F4760B775BFC160FA8702441240A7258645D7A72C4312D27",
+   "source": "https://m.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.facebook.katana",
+   "cert_sha256": "E3F9E1E0CF99D0E56A055BA65E241B3399F7CEA524326B0CDD6EC1327ED0FDC1",
+   "source": "https://m.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.facebook.lite",
+   "cert_sha256": "911D604446084CA7F4760B775BFC160FA8702441240A7258645D7A72C4312D27",
+   "source": "https://m.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.facebook.lite",
+   "cert_sha256": "E3F9E1E0CF99D0E56A055BA65E241B3399F7CEA524326B0CDD6EC1327ED0FDC1",
+   "source": "https://m.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.facebook.orca",
+   "cert_sha256": "129DC53480E2BF1B55CF6EEC205FE0F59D2B9F81E7EE4FB67CECBBEE25A0B080",
+   "source": "https://m.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.facebook.orca",
+   "cert_sha256": "911D604446084CA7F4760B775BFC160FA8702441240A7258645D7A72C4312D27",
+   "source": "https://m.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.facebook.orca",
+   "cert_sha256": "E3F9E1E0CF99D0E56A055BA65E241B3399F7CEA524326B0CDD6EC1327ED0FDC1",
+   "source": "https://m.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.glovo",
+   "cert_sha256": "5FE46704FFDECD523BE639FAD98A970ACDA3A90C9902C62653E6CBF3327E3AF7",
+   "source": "https://glovoapp.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.glovo",
+   "cert_sha256": "C3636CAE49EC0221B07DE4C619499C1A94D58C0985C36C88F6713DBCBF9CF7C3",
+   "source": "https://glovoapp.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.glovo",
+   "cert_sha256": "ED169A0FCD88CD25734505FC2BB58E37DDEE43BD6A2E818B187DE2A8093E5828",
+   "source": "https://glovoapp.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.apps.maps",
+   "cert_sha256": "1975B2F17177BC89A5DFF31F9E64A6CAE281A53DC1D1D59B1D147FE1C82AFA00",
+   "source": "https://maps.google.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.apps.maps",
+   "cert_sha256": "3D7A1223019AA39D9EA0E3436AB7C0896BFB4FB679F4DE5FE7C23F326C8F994A",
+   "source": "https://maps.google.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.apps.maps",
+   "cert_sha256": "F0FD6C5B410F25CB25C3B53346C8972FAE30F8EE7411DF910480AD6B2D60DB83",
+   "source": "https://maps.google.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.apps.photos",
+   "cert_sha256": "3D7A1223019AA39D9EA0E3436AB7C0896BFB4FB679F4DE5FE7C23F326C8F994A",
+   "source": "https://photos.google.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.apps.photos",
+   "cert_sha256": "7FD2CEA30C3A6022EB29419CE8F6F92CE8A4BD35B0CC879ED3CCA6CBF5E9992D",
+   "source": "https://photos.google.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.calendar",
+   "cert_sha256": "F0FD6C5B410F25CB25C3B53346C8972FAE30F8EE7411DF910480AD6B2D60DB83",
+   "source": "https://www.google.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.gm",
+   "cert_sha256": "1975B2F17177BC89A5DFF31F9E64A6CAE281A53DC1D1D59B1D147FE1C82AFA00",
+   "source": "https://mail.google.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.gm",
+   "cert_sha256": "F0FD6C5B410F25CB25C3B53346C8972FAE30F8EE7411DF910480AD6B2D60DB83",
+   "source": "https://mail.google.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.googlequicksearchbox",
+   "cert_sha256": "1975B2F17177BC89A5DFF31F9E64A6CAE281A53DC1D1D59B1D147FE1C82AFA00",
+   "source": "https://www.google.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.googlequicksearchbox",
+   "cert_sha256": "F0FD6C5B410F25CB25C3B53346C8972FAE30F8EE7411DF910480AD6B2D60DB83",
+   "source": "https://www.google.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.youtube",
+   "cert_sha256": "3D7A1223019AA39D9EA0E3436AB7C0896BFB4FB679F4DE5FE7C23F326C8F994A",
+   "source": "https://www.youtube.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.youtube",
+   "cert_sha256": "5AAD2BEE6DB95D17E05A08D7D1E64C10A1511879154483916B6AE6C7FD9CB0C6",
+   "source": "https://www.youtube.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.google.android.youtube",
+   "cert_sha256": "7FD2CEA30C3A6022EB29419CE8F6F92CE8A4BD35B0CC879ED3CCA6CBF5E9992D",
+   "source": "https://www.youtube.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.grupocajamar.wefferent",
+   "cert_sha256": "1C20243CEC14EA9D3FB59B2B634C1ED715AF0E437551CFF9D204BDF2240B10B5",
+   "source": "https://www.cajamar.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.grupocajamar.wefferent",
+   "cert_sha256": "3A158FD1418B009A6D14FC59985C204444BBD09CBBFC4292D574F78575267737",
+   "source": "https://www.cajamar.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.grupocajamar.wefferent",
+   "cert_sha256": "841C91A02261F2D8A9BFFB460779DBABCE316A3F1171428ECE7BE5A0423CDC1A",
+   "source": "https://www.cajamar.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.inditex.zara",
+   "cert_sha256": "69E38D3BC4ADE7F1F38E581F49748D2DA0510EEBB8286BA6912F7E8969944F23",
+   "source": "https://www.zara.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.instagram.android",
+   "cert_sha256": "3A10C50C18BA937506C2875E9047BE74F8FD8B86FAE2FF9FEAA50A81FCB4C014",
+   "source": "https://www.instagram.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.instagram.android",
+   "cert_sha256": "5F3E50F435583C9AE626302A71F7340044087A7E2C60ADACFC254205A993E305",
+   "source": "https://www.instagram.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.instagram.lite",
+   "cert_sha256": "3A10C50C18BA937506C2875E9047BE74F8FD8B86FAE2FF9FEAA50A81FCB4C014",
+   "source": "https://www.instagram.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.instagram.lite",
+   "cert_sha256": "5F3E50F435583C9AE626302A71F7340044087A7E2C60ADACFC254205A993E305",
+   "source": "https://www.instagram.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.justeat.app.es",
+   "cert_sha256": "BB9D27D36A8FFA1DFCB92143EBF8EECDEC112B626EC03B8AD1234E5BA2CA3CCE",
+   "source": "https://www.just-eat.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.lidl.eci.lidlplus",
+   "cert_sha256": "BC9492BE094D62D922CA1E963687758CB89B22E961DE681B936C2D9B17A79195",
+   "source": "https://www.lidl.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.linkedin.android",
+   "cert_sha256": "3B6A403CA91D56AB854517720203176640816D3F923F92CCA16138F5CC3D0727",
+   "source": "https://www.linkedin.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.microsoft.emmx",
+   "cert_sha256": "01E1999710A82C2749B4D50C445DC85D670B6136089D0A766A73827C82A1EAC9",
+   "source": "https://login.microsoftonline.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.microsoft.emmx",
+   "cert_sha256": "F6A17139956BE7C7DD0E537710025DD21690AE805B20B619EED9D6678AC46B28",
+   "source": "https://login.microsoftonline.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.microsoft.office.outlook",
+   "cert_sha256": "B925136F3EA7C0A1951690A1AB313910DA81F40994A85342EC622888F1287051",
+   "source": "https://outlook.live.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.muba.anuncios",
+   "cert_sha256": "787A83C30F2DE7A06519859A34C9A71B84EA777206B7138AB8F1C91E21DDB69B",
+   "source": "https://www.milanuncios.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.munrodev.crfmobile",
+   "cert_sha256": "7F363677E9F7728CBD89554AEA7D26A0BBC06FF12981183E16D7D59EA5B570E2",
+   "source": "https://www.carrefour.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.netflix.mediaclient",
+   "cert_sha256": "280BF00D987A64F235EA34F9F4D3BB2F95D48FB304E5EE8A2B1D1E5F3D19CFD0",
+   "source": "https://www.netflix.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.netflix.mediaclient",
+   "cert_sha256": "363863596EA99241EB71B1A985553AA604DE3EA3C5F0C546742390E682164E6B",
+   "source": "https://www.netflix.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.opera.browser",
+   "cert_sha256": "5D6AFBF87F652AF04647ADA0DF634CF22370900B164B09D50BD23AA2CB5285B8",
+   "source": "https://www.opera.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.paypal.android.p2pmobile",
+   "cert_sha256": "692588A7D18BD155DA4E6E2536280F2CBE4B42DF7C86C642461A6C0BDF3BAB28",
+   "source": "https://www.paypal.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.paypal.android.p2pmobile",
+   "cert_sha256": "B453D37C782856F782A8E09F14EE20B84F49A31075F47FD3A07982D8CAFEFFD9",
+   "source": "https://www.paypal.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.paypal.android.p2pmobile",
+   "cert_sha256": "C7C62EA0F6E2F6EBA87F95406987505530EF2F516E7CDE5991D7140331448072",
+   "source": "https://www.paypal.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.paypal.android.p2pmobile",
+   "cert_sha256": "DBEE80B607320FB824C6E6FABED697A77E18D9601A48433140EF22AD6A71489F",
+   "source": "https://www.paypal.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.pinterest",
+   "cert_sha256": "341D6881B1ECF38361FBF8C8FBAE0AA516B45375C39EF5E78B161869ACC1BCFA",
+   "source": "https://www.pinterest.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.reddit.frontpage",
+   "cert_sha256": "970B91143813B4C9D5F3634F672C9FCAA5621B4EFAAEDAFD6C235CBBB869736F",
+   "source": "https://www.reddit.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.revolut.revolut",
+   "cert_sha256": "11F25BD63060CEB4EFEC487CC81F6D3DD03A75C3E9D2C5323D69559DC17F6A23",
+   "source": "https://revolut.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.revolut.revolut",
+   "cert_sha256": "9C9BE07135E972780282C2E5D27DA06ECB8EE3ADFC75303917DDF66D6FAAEFA4",
+   "source": "https://revolut.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.shazam.android",
+   "cert_sha256": "BFFEB14903FBC92FFFE6404A3654098A3F85C81A3513AFD5DCEAC121CD678D1C",
+   "source": "https://www.shazam.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.snapchat.android",
+   "cert_sha256": "2F1CAAFCA1ED30D0B4E38863EEFABEA0E815711FA4CF79B822519A8259D95A58",
+   "source": "https://www.snapchat.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.snapchat.android",
+   "cert_sha256": "C7E9CAF66DBE343DAEA2B3D9E756F7B1D913DE310797CF3617CE32974617CF48",
+   "source": "https://www.snapchat.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.spotify.music",
+   "cert_sha256": "3F6A8113086F25779B7316CAEC8B09C89A7EFA56446EC1B8877D3C1CC98FF518",
+   "source": "https://open.spotify.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.spotify.music",
+   "cert_sha256": "644D12F22FE5AD82A2BF0BEC66E99E699EB0A41608919507C784F648009B9290",
+   "source": "https://open.spotify.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.spotify.music",
+   "cert_sha256": "6505B181933344F93893D586E399B94616183F04349CB572A9E81A3335E28FFD",
+   "source": "https://open.spotify.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.ss.android.ugc.trill",
+   "cert_sha256": "D7811EC4166FEA6CC720BA66699DC84B584AC9E6986613A76D4E43D8CBE32B27",
+   "source": "https://www.tiktok.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.strava",
+   "cert_sha256": "FAD6269B06C93A481D23B166A53648AF5C204F1648AF3C8B69F77BFB52A15AB9",
+   "source": "https://www.strava.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.transferwise.android",
+   "cert_sha256": "149C4EA5825A81065589D27A60EA7E554DF4B49E3C660CB65BA730025080DBD0",
+   "source": "https://wise.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.transferwise.android",
+   "cert_sha256": "987814ACEF076ED6F090BF053BA49CF0624A0EB6F9AF6FFF227080CD2EA7F73B",
+   "source": "https://wise.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.truecaller",
+   "cert_sha256": "7712B5F255F2C85B8B164519116AC4381BB9A3582DCDD2B73AC06EE7464913AE",
+   "source": "https://www.truecaller.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.truecaller",
+   "cert_sha256": "95BCCA6388B434E2E5735021CACB9FC2EE80F434232708EC776D912E4DE46C60",
+   "source": "https://www.truecaller.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.twitter.android",
+   "cert_sha256": "0FD9A0CFB07B65950997B4EAEBDC53931392391AA406538A3B04073BC2CE2FE9",
+   "source": "https://x.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.twitter.android",
+   "cert_sha256": "99226EED9B9EEE146CB161492BCF91A54D97FF0454328D93B864F31F6C8DD70A",
+   "source": "https://x.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.twitter.android",
+   "cert_sha256": "F907E3BB21D6319CCA340780CC63B5153A92971F85D38A4882E6A57A41AC3384",
+   "source": "https://x.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.ubercab",
+   "cert_sha256": "4003231AB42FEB8D955E62FDFAA4FAD59567054B9C6BBC3D950299DDFC268392",
+   "source": "https://m.uber.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.ubercab.eats",
+   "cert_sha256": "9A8CDC86876049A38254331A7445391464C5E3A7D05F7C8D58832E942311C4AA",
+   "source": "https://m.uber.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.wallapop",
+   "cert_sha256": "3EA7EE820CEC3989A440B8EDBF994435CA900DB0613D9609B16CA5974AA90C3D",
+   "source": "https://es.wallapop.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.wallapop",
+   "cert_sha256": "70D4C7DB5FFF5FF93DCC1715671F070E32B6DA17DA6049B70F606100FCD2D0B2",
+   "source": "https://es.wallapop.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.waze",
+   "cert_sha256": "03637F6C5D8F604E6FDB79A6FFBFA578DE4E318F8DA22FC6106665247F8807D7",
+   "source": "https://www.waze.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.waze",
+   "cert_sha256": "7FD2CEA30C3A6022EB29419CE8F6F92CE8A4BD35B0CC879ED3CCA6CBF5E9992D",
+   "source": "https://www.waze.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.whatsapp",
+   "cert_sha256": "3987D043D10AEFAF5A8710B3671418FE57E0E19B653C9DF82558FEB5FFCE5D44",
+   "source": "https://www.whatsapp.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.whatsapp",
+   "cert_sha256": "FB920D381BEE1B2093F27DC8F13D994DA629DC91887D0529B35C9A2DC4F4A6C2",
+   "source": "https://www.whatsapp.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.whatsapp.w4b",
+   "cert_sha256": "3987D043D10AEFAF5A8710B3671418FE57E0E19B653C9DF82558FEB5FFCE5D44",
+   "source": "https://www.whatsapp.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.whatsapp.w4b",
+   "cert_sha256": "FB920D381BEE1B2093F27DC8F13D994DA629DC91887D0529B35C9A2DC4F4A6C2",
+   "source": "https://www.whatsapp.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.x8bit.bitwarden",
+   "cert_sha256": "24E06C04C208048F19F1C993B4DDA4430EA8B06DB8375EA0E37B834696B9AC3A",
+   "source": "https://bitwarden.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.x8bit.bitwarden",
+   "cert_sha256": "DE6EC91431557995297BF3E65BC80349BC603A04708160618C86BC9994171C90",
+   "source": "https://bitwarden.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.zhiliaoapp.musically",
+   "cert_sha256": "671A78EE553898075075B45FC746F2E2951C983DE86F5082F7006DD93FE6E317",
+   "source": "https://www.tiktok.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.zhiliaoapp.musically",
+   "cert_sha256": "9041803E91BCB814B4B4399FB5C85A91640B755E5E8BA76813814BF4CF2AB5BA",
+   "source": "https://www.tiktok.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "com.zhiliaoapp.musically",
+   "cert_sha256": "D7811EC4166FEA6CC720BA66699DC84B584AC9E6986613A76D4E43D8CBE32B27",
+   "source": "https://www.tiktok.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "es.correos.app",
+   "cert_sha256": "A04987BF66C4B9F74C64D20ED4B9140F955DCE4EF1C16C44E6B9C4654907C17E",
+   "source": "https://www.correos.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "es.correos.app",
+   "cert_sha256": "E535066BB83805998CCE55F3D6B2F69B2BBD6052029E7DB2F7E382F0F907DD75",
+   "source": "https://www.correos.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "es.openbank.mobile",
+   "cert_sha256": "95440576F192193C5DCC1AAD93319A750D6E44498244C320AD1594F893461EF9",
+   "source": "https://www.openbank.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "es.vodafone.mobile.mivodafone",
+   "cert_sha256": "3CEDFAC76AD12796E0949B3189D71740F08634B64C64686C2A2B2F32E505A964",
+   "source": "https://www.vodafone.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "fr.vinted",
+   "cert_sha256": "A06A617E8C14A1EA65F64D6E7930399B451A001CA887C14CA409D1878E1B2E5B",
+   "source": "https://www.vinted.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "jp.naver.line.android",
+   "cert_sha256": "B3540529BCFDBE42896BFCF166E365FD2DAD06052866B02CEC0EE84B28B03299",
+   "source": "https://line.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "jp.naver.line.android",
+   "cert_sha256": "D31CD833AF6C1FB7D7CD8A8338B2C1F9C34E9D1DD7DA4FFEE01C33A02036A364",
+   "source": "https://line.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "jp.naver.line.android",
+   "cert_sha256": "E682FE0BCD60907DFED515E0B8A4DE03AA1C281D111A07833986602B6098AFD2",
+   "source": "https://line.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "jp.naver.line.android",
+   "cert_sha256": "E6E8036E01234E919FBE9CF9EA5D210435CFC0542328641AA70A018F52F63CF8",
+   "source": "https://line.me/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "net.inverline.bancosabadell.officelocator.android",
+   "cert_sha256": "286C6AF6123FDE08276738CB8FD35E1B3FAA32F5B0ED46B809FBC6355C35A23F",
+   "source": "https://www.bancsabadell.com/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "org.telegram.messenger",
+   "cert_sha256": "49C1522548EBACD46CE322B6FD47F6092BB745D0F88082145CAF35E14DCC38E1",
+   "source": "https://telegram.org/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "org.telegram.messenger.web",
+   "cert_sha256": "49C1522548EBACD46CE322B6FD47F6092BB745D0F88082145CAF35E14DCC38E1",
+   "source": "https://telegram.org/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "org.thoughtcrime.securesms",
+   "cert_sha256": "29F34E5F27F211B424BC5BF9D67162C0EAFBA2DA35AF35C16416FC446276BA26",
+   "source": "https://signal.group/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "org.thoughtcrime.securesms",
+   "cert_sha256": "4BE4F6CD5BE844083E900279DC822AF65A547FECC26ABA7FF1F5203A45518CD8",
+   "source": "https://signal.group/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "org.thunderdog.challegram",
+   "cert_sha256": "EB801A303294BA02A84D030EBB1216C438AC985AD4B89208E32D7A7190DCDD33",
+   "source": "https://telegram.org/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "tv.twitch.android.app",
+   "cert_sha256": "1338F9B049893CC70B78432A177582F90BD4BC6296EA4ED35BCC7DF59687AC53",
+   "source": "https://www.twitch.tv/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "us.zoom.videomeetings",
+   "cert_sha256": "49F53A77D99B6B00FCF474224E3B27E4D7BBDB5A5F3E14E2B47DF2D9E39A3D5A",
+   "source": "https://zoom.us/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "us.zoom.videomeetings",
+   "cert_sha256": "4A836241017E4EAC50C38326EE2300C50EFA7933C5AADB02EAEDAEE98F6B2410",
+   "source": "https://zoom.us/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "us.zoom.videomeetings",
+   "cert_sha256": "5863BDB98D6FAC0A843B94C008AE4A1CD77058F61D8417C4679BB2D8A3E63551",
+   "source": "https://zoom.us/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "us.zoom.videomeetings",
+   "cert_sha256": "60B75724B34686E52BDE944969DE120F16BD6D959788D54384494CAEDD4E445D",
+   "source": "https://zoom.us/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "us.zoom.videomeetings",
+   "cert_sha256": "A0E8BC96D21368AFDA2854820D7F9499120EBCD3A650BE0361800216D30CDD74",
+   "source": "https://zoom.us/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "us.zoom.videomeetings",
+   "cert_sha256": "AA48F0EA5E28919EDA204E165F9EDE7E56A33570F1807433C56F5F46FECC0008",
+   "source": "https://zoom.us/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "www.ingdirect.nativeframe",
+   "cert_sha256": "1D74FA0487787E37DE34E4912D77D80FADAF2E85A99290B5CDA0288AAC94AA92",
+   "source": "https://www.ing.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "www.ingdirect.nativeframe",
+   "cert_sha256": "C38E1C1FAA0AC4159FC8668F870A661209702ED4DB89ADD04F06EA070A5DBCE7",
+   "source": "https://www.ing.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  },
+  {
+   "package": "www.ingdirect.nativeframe",
+   "cert_sha256": "CB998D12BFE29E5A6B8A14DF0D660C4664CAB42D17C23025C639932BA9B7880A",
+   "source": "https://www.ing.es/.well-known/assetlinks.json",
+   "date": "2026-12-18"
+  }
+ ]
+}

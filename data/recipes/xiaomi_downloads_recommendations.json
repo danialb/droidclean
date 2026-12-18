@@ -1,0 +1,43 @@
+{
+ "id": "xiaomi_downloads_recommendations",
+ "title": "Apagar las recomendaciones de la app Descargas de Xiaomi",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · 小米-HyperOS.md#4. 下载管理; 入口速查.md (落点判据「资源推荐」); Note 14 5G: apagado con toque normal y confirmación",
+ "families": [
+  "xiaomi"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "downloads"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "资源推荐",
+    "Recomendaciones de recursos",
+    "Resource recommendations"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "资源推荐",
+     "Recomendaciones de recursos",
+     "Resource recommendations"
+    ],
+    [
+     "热榜推荐",
+     "Recomendaciones de tendencias",
+     "Trending recommendations"
+    ]
+   ]
+  }
+ ],
+ "after": ""
+}

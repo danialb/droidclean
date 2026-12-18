@@ -1,0 +1,66 @@
+{
+ "id": "xiaomi_personal_assistant",
+ "title": "Apagar tarjetas recomendadas y eventos del panel izquierdo de Xiaomi",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · 小米-HyperOS.md#8. 负一屏; Xiaomi 17 (PASettingActivity directo)",
+ "families": [
+  "xiaomi"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "app_vault"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "推荐卡片",
+    "Tarjetas recomendadas",
+    "Recommended cards"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "推荐卡片",
+     "Tarjetas recomendadas",
+     "Recommended cards"
+    ],
+    [
+     "热门活动",
+     "Eventos populares",
+     "Popular events"
+    ]
+   ]
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "隐私设置",
+    "Ajustes de privacidad",
+    "Privacy settings"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "个性化推荐",
+     "Recomendaciones personalizadas",
+     "Personalized recommendations"
+    ]
+   ]
+  },
+  {
+   "op": "back"
+  }
+ ],
+ "after": "En Xiaomi 17 los tres vienen ya apagados."
+}

@@ -1,0 +1,52 @@
+{
+ "id": "honor_video_personalization",
+ "title": "Apagar contenido y anuncios personalizados del Vídeo de Honor",
+ "pieces": "F-5.9",
+ "source": "android-ad-cleaner docs/清单 (sin licencia: solo el dato; receta reescrita) · 荣耀-MagicOS.md#9. 视频 / 入口速查.md (SettingsActivity directo)",
+ "families": [
+  "honor"
+ ],
+ "verified": false,
+ "steps": [
+  {
+   "op": "open",
+   "entry": "video_youku"
+  },
+  {
+   "op": "wait_text",
+   "any": [
+    "其他设置",
+    "Otros ajustes"
+   ],
+   "timeout": 10
+  },
+  {
+   "op": "tap_text",
+   "any": [
+    "其他设置",
+    "Otros ajustes"
+   ]
+  },
+  {
+   "op": "switches",
+   "want": "auto",
+   "tap": "switch",
+   "targets": [
+    [
+     "个性化内容",
+     "Contenido personalizado"
+    ],
+    [
+     "个性化广告",
+     "Anuncios personalizados"
+    ],
+    [
+     "允许视频采集OAID推荐广告",
+     "OAID",
+     "Permitir recoger OAID para anuncios"
+    ]
+   ]
+  }
+ ],
+ "after": ""
+}

@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "note": "Apps de ayuda a la persona que droidclean NUNCA propone quitar por su cuenta (N-UAD-11, lote 10). Solo si la persona las nombra, con aviso de lo que se pierde. parental = control parental. kind accessibility con su servicio ENCENDIDO = protegida mientras se use; kind voice (voz del lector de pantalla) = protegida mientras haya un lector encendido. Ids: hechos (listas de UAD y catálogo); textos de droidclean. Los avisos de emergencia (cell broadcast) y Xiaomi Find Device ya están en protected.json.",
+ "entries": {
+  "com.google.android.marvin.talkback": {
+   "kind": "accessibility",
+   "name": "TalkBack (accesibilidad de Android)",
+   "loses": "Lee la pantalla en voz alta: sin ella, una persona ciega o con poca vista no puede usar el móvil."
+  },
+  "com.google.marvin.talkback": {
+   "kind": "accessibility",
+   "name": "TalkBack (nombre antiguo)",
+   "loses": "Lee la pantalla en voz alta: sin ella, una persona ciega o con poca vista no puede usar el móvil."
+  },
+  "com.samsung.android.app.talkback": {
+   "kind": "accessibility",
+   "name": "Asistente de voz de Samsung",
+   "loses": "Lee la pantalla en voz alta: sin ella, una persona ciega o con poca vista no puede usar el móvil."
+  },
+  "com.samsung.android.accessibility.talkback": {
+   "kind": "accessibility",
+   "name": "TalkBack de Samsung",
+   "loses": "Lee la pantalla en voz alta: sin ella, una persona ciega o con poca vista no puede usar el móvil."
+  },
+  "com.bjbyhd.screenreader_huawei": {
+   "kind": "accessibility",
+   "name": "Lector de pantalla de Huawei",
+   "loses": "Lee la pantalla en voz alta: sin ella, una persona ciega o con poca vista no puede usar el móvil."
+  },
+  "com.google.android.accessibility.switchaccess": {
+   "kind": "accessibility",
+   "name": "Accesibilidad mediante interruptores",
+   "loses": "Permite manejar el móvil con botones externos a quien no puede tocar la pantalla."
+  },
+  "com.samsung.android.universalswitch": {
+   "kind": "accessibility",
+   "name": "Interruptor universal de Samsung",
+   "loses": "Permite manejar el móvil con gestos o botones a quien no puede tocar la pantalla."
+  },
+  "com.samsung.android.app.accesscontrol": {
+   "kind": "accessibility",
+   "name": "Control de interacción de Samsung",
+   "loses": "Limita toques y botones; lo usan personas con poca destreza y niños."
+  },
+  "com.miui.accessibility": {
+   "kind": "accessibility",
+   "name": "Accesibilidad de Xiaomi",
+   "loses": "Dictado, subtítulos y voz para personas con problemas de vista u oído."
+  },
+  "com.google.audio.hearing.visualization.accessibility.scribe": {
+   "kind": "accessibility",
+   "name": "Transcripción instantánea",
+   "loses": "Escribe lo que se habla y avisa de sonidos: la usan personas sordas."
+  },
+  "com.sec.hearingadjust": {
+   "kind": "accessibility",
+   "name": "Adaptar sonido de Samsung",
+   "loses": "Ajusta el sonido a cada oído; lo usan personas con pérdida de audición."
+  },
+  "com.google.android.tts": {
+   "kind": "voice",
+   "name": "Voz de Google (texto a voz)",
+   "loses": "Es la voz del lector de pantalla, de los mapas y de los libros leídos."
+  },
+  "com.samsung.SMT": {
+   "kind": "voice",
+   "name": "Voz de Samsung (texto a voz)",
+   "loses": "Es la voz del lector de pantalla y de otras apps."
+  },
+  "com.samsung.android.fmm": {
+   "kind": "antitheft",
+   "name": "Buscar mi móvil (Samsung)",
+   "loses": "Si el móvil se pierde o lo roban, ya no se podrá localizar, bloquear ni borrar a distancia con Samsung."
+  },
+  "com.coloros.findmyphone": {
+   "kind": "antitheft",
+   "name": "Buscar mi teléfono (OPPO, realme, OnePlus)",
+   "loses": "Si el móvil se pierde o lo roban, ya no se podrá localizar, bloquear ni borrar a distancia con la cuenta de la marca."
+  },
+  "com.realme.findphone.client2": {
+   "kind": "antitheft",
+   "name": "Buscar mi teléfono (realme)",
+   "loses": "Si el móvil se pierde o lo roban, ya no se podrá localizar con la cuenta de realme."
+  },
+  "tech.palm.find": {
+   "kind": "antitheft",
+   "name": "Buscar mi teléfono (Tecno, Infinix, itel)",
+   "loses": "Si el móvil se pierde o lo roban, ya no se podrá localizar con la cuenta de la marca."
+  },
+  "com.google.android.apps.adm": {
+   "kind": "antitheft",
+   "name": "Localizador de Google",
+   "loses": "Sirve para buscar OTROS móviles y objetos desde este; la búsqueda de este móvil la hacen los servicios de Google."
+  },
+  "com.oplus.sos": {
+   "kind": "emergency",
+   "name": "SOS de emergencia (OPPO, realme, OnePlus)",
+   "loses": "Avisa a los contactos de emergencia al pulsar varias veces el botón de encendido."
+  },
+  "com.oppo.sos": {
+   "kind": "emergency",
+   "name": "SOS de emergencia (OPPO)",
+   "loses": "Avisa a los contactos de emergencia al pulsar varias veces el botón de encendido."
+  },
+  "com.tcl.sos": {
+   "kind": "emergency",
+   "name": "SOS de emergencia (TCL)",
+   "loses": "Avisa a los contactos de emergencia."
+  },
+  "com.agui.newsos": {
+   "kind": "emergency",
+   "name": "SOS de emergencia",
+   "loses": "Avisa a los contactos de emergencia."
+  },
+  "com.sec.android.app.safetyassurance": {
+   "kind": "emergency",
+   "name": "SOS de emergencia (Samsung)",
+   "loses": "Envía mensajes de ayuda a los contactos de emergencia."
+  },
+  "com.google.android.apps.safetyhub": {
+   "kind": "emergency",
+   "name": "Seguridad personal (Google)",
+   "loses": "Comparte la ubicación en emergencias y, en algunos móviles, detecta accidentes de coche."
+  },
+  "com.google.android.apps.kids.familylink": {
+   "kind": "parental",
+   "name": "Family Link (padres)",
+   "loses": "Es el control que una madre, un padre o un tutor puso en este móvil. Quitarlo sin hablarlo con esa persona deja al menor sin límites, y puede bloquear el móvil."
+  },
+  "com.google.android.apps.kids.familylinkhelper": {
+   "kind": "parental",
+   "name": "Family Link (móvil del menor)",
+   "loses": "Es el control que una madre, un padre o un tutor puso en este móvil. Quitarlo sin hablarlo con esa persona deja al menor sin límites, y puede bloquear el móvil."
+  },
+  "com.samsung.android.app.parentalcare": {
+   "kind": "parental",
+   "name": "Control parental de Samsung",
+   "loses": "Es el control que una madre, un padre o un tutor puso en este móvil. Quitarlo sin hablarlo con esa persona deja al menor sin límites, y puede bloquear el móvil."
+  }
+ }
+}
