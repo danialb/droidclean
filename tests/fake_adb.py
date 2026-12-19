@@ -954,7 +954,7 @@ def shell(cmd: str) -> str:
     if cmd == "dumpsys adb":
         k1, k2 = "QAAAA" + "A" * 80, "QAAAA" + "B" * 80
         return ("ADB MANAGER STATE (dumpsys adb):\n  debugging_manager={\n"
-                f"    user_keys={k1} dani@ESTEPC\n{k2} pepe@OTRO-PORTATIL\n"
+                f"    user_keys={k1} ana@ESTEPC\n{k2} pepe@OTRO-PORTATIL\n"
                 f'    keystore=<keyStore version="1"><adbKey key="{k2} pepe@OTRO-PORTATIL" lastConnection="1765900000000" /></keyStore>\n'
                 "  }\n")
     if cmd == "dumpsys settings":

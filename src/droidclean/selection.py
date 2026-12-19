@@ -1,4 +1,4 @@
-"""Portable selection: «do the same on my mother's phone» (N-CYP-15, N-CYP-14, N-CYP-12).
+"""Portable selection: «do the same on another phone» (N-CYP-15, N-CYP-14, N-CYP-12).
 Format and rules from cleanyourphone tools/upkeep.py `selection`/`read_selection`/`cmd_import` (MIT):
 
 - export: what droidclean applied on THIS phone (apps switched off, reversible settings and per-app restrictions,

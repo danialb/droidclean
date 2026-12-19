@@ -992,7 +992,7 @@ class TestSystemAudit(Lote2Env):
         from droidclean.scan import system_audit as sa
         home = os.path.join(self.tmp, "android")
         os.makedirs(home)
-        Path(home, "adbkey.pub").write_text("QAAAA" + "A" * 80 + " dani@ESTEPC\n", encoding="utf-8")
+        Path(home, "adbkey.pub").write_text("QAAAA" + "A" * 80 + " ana@ESTEPC\n", encoding="utf-8")
         self.saved.setdefault("ANDROID_USER_HOME", os.environ.get("ANDROID_USER_HOME"))
         os.environ["ANDROID_USER_HOME"] = home
         r = sa.adb_keys(Adb.connect())

@@ -6,7 +6,7 @@ Lo maneja **Claude** a través de un servidor MCP: tú le hablas en español, é
 
 *Cleans and protects Android phones over ADB, driven by Claude through MCP. No root, nothing installed on the phone, every change needs approval and can be undone. Docs in Spanish.*
 
-📖 **[Guía completa: instalación, las 104 herramientas y todas sus opciones](GUIA.md)**
+📖 **[Guía completa: instalación, las 104 herramientas y todas sus opciones](GUIA.md)** · 🔧 **[Cómo funciona por dentro](COMO-FUNCIONA.md)**
 
 ![Visor en vivo con el móvil simulado](demo/simulado/visor-actividad.png)
 
@@ -21,7 +21,7 @@ Lo maneja **Claude** a través de un servidor MCP: tú le hablas en español, é
 
 ## Empezar
 
-Hacen falta Python 3.10+, [adb](https://developer.android.com/tools/releases/platform-tools) y [Claude Code](https://code.claude.com/docs). En PowerShell:
+Hacen falta Python 3.10+, [adb](GUIA.md#instalar-adb) y [Claude Code](https://code.claude.com/docs). En PowerShell:
 
 ```powershell
 git clone https://github.com/danialb/droidclean
@@ -42,7 +42,7 @@ Activa la **depuración USB** en el móvil ([cómo se hace](GUIA.md#4-preparar-e
 | «¿Hay algo espiando?» | `scan_spyware`, `live_activity` |
 | «Me ha llamado uno que dice ser del banco» | `scan_scams` |
 | «¿Qué apps saben dónde estoy?» | `permissions_review`, `permissions_plan` |
-| «Limpia el móvil de mi madre sin liarla» | `cleaning_profile` con `padres` |
+| «Limpia el móvil de una persona mayor sin liarla» | `cleaning_profile` con `padres` |
 | «Haz la copia y aplica lo que te he dicho» | `backup_create`, `plan_apply` |
 | «Deshaz lo de hoy» | `restore` |
 | «Hazme el informe» | `report_create` |

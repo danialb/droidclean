@@ -1,6 +1,6 @@
 # Guía completa de droidclean
 
-Todo lo necesario para usar droidclean: instalarlo, preparar el móvil, hablar con Claude y las **104 herramientas con todas sus opciones**. Presentación corta y capturas: [README](README.md).
+Todo lo necesario para usar droidclean: instalarlo, preparar el móvil, hablar con Claude y las **104 herramientas con todas sus opciones**. Presentación corta y capturas: [README](README.md). Qué pasa por dentro: [COMO-FUNCIONA.md](COMO-FUNCIONA.md).
 
 > **Estado:** probado con un móvil simulado (más de 200 tests) y con emuladores de Android de verdad: lectura en 10, 13 y 16, y cambios con su deshacer en 13 y 16. **Todavía no con un móvil físico.** Las primeras veces, ve despacio y mira el visor (§7).
 
@@ -52,7 +52,31 @@ Están programadas en el núcleo (no dependen de que Claude «se acuerde»):
 | Cable USB **de datos** | muchos cables solo cargan |
 | El móvil | Android 10 a 17 (soporte completo); 6 a 9, lo que se pueda |
 
-**Instalar** (PowerShell):
+### Instalar adb
+
+`adb` es la herramienta oficial de Google para hablar con un Android. Elige **una** de las dos formas.
+
+**A. Con winget**, una orden. Después abre una ventana nueva de PowerShell:
+```powershell
+winget install --id Google.PlatformTools --exact
+```
+**B. A mano:**
+1. Baja **SDK Platform-Tools for Windows** de la [página oficial](https://developer.android.com/tools/releases/platform-tools).
+2. Descomprime el ZIP. Sale una carpeta `platform-tools`: muévela a `C:\`, de forma que exista `C:\platform-tools\adb.exe`. droidclean mira ahí por su cuenta.
+3. Para poder escribir también `adb` a mano, añádela al PATH y abre una ventana nueva:
+```powershell
+[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ';C:\platform-tools', 'User')
+```
+Si lo tienes en otro sitio, pon la ruta completa de `adb.exe` en la variable `DROIDCLEAN_ADB`.
+
+**Comprobarlo:**
+```powershell
+adb version
+```
+
+### Instalar droidclean
+
+En PowerShell:
 ```powershell
 git clone https://github.com/danialb/droidclean
 cd droidclean
@@ -103,7 +127,7 @@ Copy-Item -Recurse skills\droidclean "$HOME\.claude\skills\droidclean"
 
 ## 6. Cómo es una sesión normal
 
-Le hablas a Claude en español; por ejemplo: *«Mi madre tiene anuncios que salen solos en el Redmi, ¿lo miras?»*. Claude seguirá estos pasos y te irá enseñando cada uno:
+Le hablas a Claude en español; por ejemplo: *«A mi Redmi le salen anuncios solos, ¿lo miras?»*. Claude seguirá estos pasos y te irá enseñando cada uno:
 
 | Paso | Qué hace Claude | Herramientas |
 |---|---|---|
@@ -193,7 +217,7 @@ y en el navegador **http://127.0.0.1:8765**. También se lo puedes pedir a Claud
 | `quarantine_plan` | R | desinstalar malware guardando antes el APK en el PC |
 | `ui_plan` · `recipe_list` · `settings_entries` | R | cambios por pantalla: apagar canales de notificación, recetas (ID de publicidad de Google, anuncios de Xiaomi y vivo) |
 | `upkeep_check` · `upkeep_plan` | R | tras una actualización: qué se deshizo y plan para volver a aplicarlo |
-| `selection_export` · `selection_import` | R | «haz lo mismo en el móvil de mi madre» (exporta sin identificadores; importar = planes) |
+| `selection_export` · `selection_import` | R | «haz lo mismo en otro móvil» (exporta sin identificadores; importar = planes) |
 
 ### Cambios (W, siempre con tu aprobación)
 | Herramienta | Para qué |
@@ -249,13 +273,13 @@ y en el navegador **http://127.0.0.1:8765**. También se lo puedes pedir a Claud
 | Va lento | «¿por qué va lento?» | primero **medir** (`scan_health`, `scan_storage`, `scan_battery`); si la memoria y el calor van bien, te dirá que limpiar **no** lo hará más rápido |
 | Tras una actualización | «ha actualizado, revisa lo nuestro» | `upkeep_check` → copia nueva → `upkeep_plan` |
 | Algo dejó de funcionar | «desde que limpiamos no va X» | `bisect_*`: enciende mitades y te pregunta «¿ya funciona?» |
-| Otro móvil igual | «haz lo mismo en el de mi madre» | `selection_export` en uno, `selection_import` en el otro (solo planes) |
+| Otro móvil igual | «haz lo mismo en este otro» | `selection_export` en uno, `selection_import` en el otro (solo planes) |
 | No aparece al enchufarlo | «no lo detecta» | `usb_diagnose` |
 | Quiero deshacer | «deshaz todo» | `restore` (primero simulacro) |
 | Quitar permisos a las apps | «¿qué apps saben dónde estoy?» | `permissions_review`, eliges, `permissions_plan` y `plan_apply` |
 | «Me han llamado del banco» | «creo que me han estafado» | `scan_scams`; lo primero, llamar al banco desde otro teléfono |
 | Móvil que ya revisamos | «¿qué ha cambiado?» | `scan_changes` |
-| Móvil de una persona mayor | «limpia el móvil de mi madre sin liarla» | `cleaning_profile` con `padres` |
+| Móvil de una persona mayor | «limpia el móvil de una persona mayor sin liarla» | `cleaning_profile` con `padres` |
 | ¿Qué hicimos en aquel móvil? | «¿qué le hicimos al Redmi?» | `history_list`, aunque no esté conectado |
 | **El móvil se cuelga o se reinicia solo** | «el móvil no arranca» | `emergency_guide`; ver §10 |
 
